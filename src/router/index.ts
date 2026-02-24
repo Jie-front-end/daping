@@ -1,14 +1,16 @@
 import { createRouter, createWebHashHistory } from "vue-router";
-import App from "@/App";
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: "/",
-      name: "App",
-      component: App,
-      redirect: "/Login",
+      redirect: "/Home",
+    },
+    // 浅色主题页面 — 使用 NavLayout 包裹
+    {
+      path: "/",
+      component: () => import("@/views/NavLayout"),
       children: [
         {
           path: "/Home",
@@ -16,36 +18,47 @@ const router = createRouter({
           component: () => import("@/views/Home"),
         },
         {
-          path: "/Login",
-          name: "Login",
-          component: () => import("@/views/Login"),
+          path: "/CarbonFinanceProducts",
+          name: "CarbonFinanceProducts",
+          component: () => import("@/views/CarbonFinanceProducts"),
         },
         {
-          path: "/VillageLevel",
-          name: "VillageLevel",
-          component: () => import("@/views/VillageLevel"),
+          path: "/PolicyAndMarket",
+          name: "PolicyAndMarket",
+          component: () => import("@/views/PolicyAndMarket"),
         },
         {
-          path: "/OperationalRegulation",
-          name: "OperationalRegulation",
-          component: () => import("@/views/OperationalRegulation"),
+          path: "/RiskAndCompliance",
+          name: "RiskAndCompliance",
+          component: () => import("@/views/RiskAndCompliance"),
         },
         {
-          path: "/AchievementAggregation",
-          name: "AchievementAggregation",
-          component: () => import("@/views/AchievementAggregation"),
+          path: "/CarbonFinanceProjects",
+          name: "CarbonFinanceProjects",
+          component: () => import("@/views/CarbonFinanceProjects"),
         },
         {
-          path: "/ArtificialIntelligence",
-          name: "ArtificialIntelligence",
-          component: () => import("@/views/ArtificialIntelligence"),
-        },
-        {
-          path: "/BusinessIntegration",
-          name: "BusinessIntegration",
-          component: () => import("@/views/BusinessIntegration"),
+          path: "/AIInteraction",
+          name: "AIInteraction",
+          component: () => import("@/views/AIInteraction"),
         },
       ],
+    },
+    // 暗黑主题页面 — 保留原有 Skeleton 布局
+    {
+      path: "/CarbonDataOverview",
+      name: "CarbonDataOverview",
+      component: () => import("@/views/VillageLevel"),
+    },
+    {
+      path: "/CarbonFinanceData",
+      name: "CarbonFinanceData",
+      component: () => import("@/views/CarbonFinanceData"),
+    },
+    // 兜底：未匹配路由全部重定向首页
+    {
+      path: "/:pathMatch(.*)*",
+      redirect: "/Home",
     },
   ],
 });

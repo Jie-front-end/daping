@@ -1,0 +1,258 @@
+// ─── 数字人助手悬浮组件 ───────────────────────────────────
+
+.da-wrap {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+
+  // 所有直接子元素恢复可点击
+  > * { pointer-events: auto; }
+}
+
+// ── 对话气泡 ──────────────────────────────────────────────
+.da-bubble {
+  width: 360px;
+  background: linear-gradient(135deg, rgba(0, 20, 55, 0.96), rgba(0, 8, 28, 0.98));
+  border: 1px solid rgba(26, 202, 240, 0.35);
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(26, 202, 240, 0.15);
+  backdrop-filter: blur(12px);
+  position: relative;
+  animation: daBubbleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // 气泡小尾巴（指向右下角）
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 54px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid rgba(0, 8, 28, 0.98);
+  }
+}
+
+.da-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: rgba(145, 184, 212, 0.6);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+
+  &:hover { color: #fff; background: rgba(255,255,255,0.1); }
+}
+
+// AI 回复文字
+.da-reply {
+  font-size: 14px;
+  color: #c0dcf0;
+  line-height: 1.8;
+  padding-right: 20px;
+  min-height: 32px;
+  white-space: pre-line;
+}
+
+// 打字中动画
+.da-typing {
+  display: inline-block;
+  color: #1acaf0;
+  font-size: 18px;
+  letter-spacing: 4px;
+  animation: daTyping 0.8s infinite;
+  margin-right: 6px;
+}
+
+// 识别到的语音文字
+.da-transcript {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(145, 184, 212, 0.5);
+  font-style: italic;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 8px;
+}
+
+// 反诈提示
+.da-antifraud {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #fcd34d;
+  line-height: 1.6;
+}
+
+// 快捷问题
+.da-quick-title {
+  margin-top: 12px;
+  font-size: 11px;
+  color: rgba(145, 184, 212, 0.5);
+  letter-spacing: 0.5px;
+}
+
+.da-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.da-quick-item {
+  padding: 4px 10px;
+  background: rgba(26, 202, 240, 0.1);
+  border: 1px solid rgba(26, 202, 240, 0.3);
+  border-radius: 20px;
+  font-size: 12px;
+  color: #1acaf0;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(26, 202, 240, 0.25);
+    border-color: #1acaf0;
+  }
+}
+
+// ── 数字人形象区域 ────────────────────────────────────────
+.da-avatar-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 150px;   /* 放大：100 → 150 */
+}
+
+// 波纹动画（说话/监听）
+.da-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 148px;
+  height: 148px;
+  margin-top: -82px;
+  margin-left: -74px;
+  border-radius: 50%;
+  border: 2px solid #1acaf0;
+  animation: daRipple 1.2s ease-out infinite;
+  pointer-events: none;
+
+  &.da-ripple-listen {
+    border-color: #ff6b35;
+    animation-duration: 0.6s;
+  }
+}
+
+// 头像图片
+.da-avatar {
+  width: 138px;    /* 放大：88 → 138 */
+  height: 138px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  border: 4px solid rgba(26, 202, 240, 0.7);
+  box-shadow: 0 0 28px rgba(26, 202, 240, 0.5), 0 0 60px rgba(26, 202, 240, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px rgba(26, 202, 240, 0.8);
+  }
+
+  &.da-shake {
+    animation: daShake 0.5s ease;
+  }
+
+  &.da-bounce {
+    animation: daBounce 1.2s ease infinite;
+  }
+}
+
+// 麦克风按钮
+.da-mic-btn {
+  width: 54px;    /* 放大：42 → 54 */
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(26, 202, 240, 0.5);
+  background: rgba(0, 20, 55, 0.85);
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    border-color: #1acaf0;
+    background: rgba(26, 202, 240, 0.2);
+    transform: scale(1.1);
+  }
+
+  &.active {
+    border-color: #ff6b35;
+    background: rgba(255, 107, 53, 0.2);
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+    animation: daPulse 0.8s ease infinite;
+  }
+}
+
+// 状态文字
+.da-status {
+  font-size: 13px;   /* 放大：11 → 13 */
+  color: rgba(145, 184, 212, 0.7);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+// ── 关键帧 ────────────────────────────────────────────────
+@keyframes daBubbleIn {
+  from { opacity: 0; transform: scale(0.85) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes daTyping {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 1; }
+}
+
+@keyframes daRipple {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes daShake {
+  0%,100% { transform: rotate(0deg); }
+  20%     { transform: rotate(-8deg); }
+  40%     { transform: rotate(8deg); }
+  60%     { transform: rotate(-6deg); }
+  80%     { transform: rotate(4deg); }
+}
+
+@keyframes daBounce {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+
+@keyframes daPulse {
+  0%,100% { box-shadow: 0 0 12px rgba(255, 107, 53, 0.5); }
+  50%     { box-shadow: 0 0 24px rgba(255, 107, 53, 0.8); }
+}

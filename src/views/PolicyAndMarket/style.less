@@ -1,0 +1,348 @@
+.pm-page {
+  min-height: calc(100vh - 64px);
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1a1a1a;
+
+  .pm-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  // ===== Banner =====
+  .pm-banner {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+
+    .banner-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(4,60,38,0.9) 0%, rgba(4,60,38,0.62) 55%, rgba(4,60,38,0.15) 100%);
+      display: flex;
+      align-items: center;
+
+      .banner-label {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #a7f3d0;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+
+      h1 {
+        font-size: 40px;
+        font-weight: 800;
+        color: white;
+        margin: 0 0 6px;
+        line-height: 1.2;
+      }
+
+      h2 {
+        font-size: 26px;
+        font-weight: 400;
+        color: rgba(255,255,255,0.82);
+        margin: 0 0 16px;
+      }
+
+      p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.7);
+        margin: 0;
+      }
+    }
+  }
+
+  // ===== 统计 =====
+  .pm-stats {
+    background: #f8fafb;
+    border-bottom: 1px solid #e5e7eb;
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      padding: 32px 56px;
+    }
+
+    .stat-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .sn {
+        font-size: 38px;
+        font-weight: 800;
+        color: #065f46;
+        line-height: 1;
+        margin-bottom: 6px;
+        font-family: Georgia, serif;
+
+        em {
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          color: #059669;
+          margin-left: 2px;
+        }
+      }
+
+      .sl {
+        font-size: 12px;
+        color: #6b7280;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+      }
+    }
+
+    .stat-div {
+      width: 1px;
+      height: 46px;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+  }
+
+  // ===== 板块 =====
+  .pm-section {
+    padding: 64px 0;
+    border-bottom: 1px solid #f3f4f6;
+
+    &:nth-child(even) { background: #f8fafb; }
+    &:last-of-type { border-bottom: none; }
+
+    .sec-title-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+
+      .sec-index {
+        font-size: 60px;
+        font-weight: 900;
+        color: #d1fae5;
+        line-height: 0.85;
+        font-family: Georgia, serif;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+
+      h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0 0 10px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #10b981;
+        display: inline-block;
+      }
+
+      .sec-guide {
+        font-size: 14px;
+        color: #4b5563;
+        line-height: 1.75;
+        margin: 0;
+        max-width: 780px;
+      }
+    }
+
+    .sec-body {
+      display: grid;
+      gap: 40px;
+      align-items: start;
+
+      &.image-right {
+        grid-template-columns: 1fr 360px;
+
+        .sec-img { order: 2; }
+        .policy-grid { order: 1; }
+      }
+
+      &.image-left {
+        grid-template-columns: 360px 1fr;
+
+        .sec-img { order: 1; }
+        .policy-grid { order: 2; }
+      }
+
+      .sec-img img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        display: block;
+        border-radius: 2px;
+      }
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #e5e7eb;
+      border: 1px solid #e5e7eb;
+      align-self: start;
+
+      .policy-card {
+        background: white;
+        padding: 22px 20px;
+        transition: background 0.2s;
+        cursor: pointer;
+
+        &:hover {
+          background: #f0fdf4;
+        }
+
+        .pc-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 10px;
+
+          .pc-no {
+            font-size: 22px;
+            font-weight: 900;
+            color: #d1fae5;
+            line-height: 1;
+            font-family: Georgia, serif;
+          }
+
+          .pc-meta {
+            font-size: 11px;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+            background: #ecfdf5;
+            padding: 2px 8px;
+            border-radius: 2px;
+            white-space: nowrap;
+          }
+        }
+
+        h4 {
+          font-size: 13.5px;
+          font-weight: 700;
+          color: #111827;
+          margin: 0 0 8px;
+          line-height: 1.5;
+        }
+
+        p {
+          font-size: 12.5px;
+          color: #6b7280;
+          line-height: 1.75;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  // ===== 底部说明 =====
+  .pm-footer-note {
+    background: #1f2937;
+    padding: 24px 0;
+
+    .note-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+
+      .note-dot {
+        width: 4px;
+        height: 4px;
+        background: #6b7280;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 8px;
+      }
+
+      p {
+        font-size: 13px;
+        color: rgba(255,255,255,0.5);
+        margin: 0;
+        line-height: 1.7;
+      }
+    }
+  }
+}
+
+// ═══ 移动端适配 ═══
+@media screen and (max-width: 768px) {
+  .pm-page {
+    .pm-wrap { padding: 0 16px; }
+
+    // Banner
+    .pm-banner {
+      height: 260px;
+      .banner-overlay {
+        .banner-label { font-size: 10px; letter-spacing: 2px; }
+        h1 { font-size: 24px; }
+        h2 { font-size: 16px; }
+        p  { font-size: 13px; }
+      }
+    }
+
+    // 统计行
+    .pm-stats .stats-row {
+      flex-wrap: wrap;
+      padding-top: 20px;
+      padding-bottom: 20px;
+
+      .stat-item {
+        flex: 0 0 48%;
+        margin-bottom: 8px;
+        .sn { font-size: 26px; em { font-size: 14px; } }
+        .sl { font-size: 11px; }
+      }
+
+      .stat-div { display: none; }
+    }
+
+    // 政策板块：sec-body 图+网格 → 单列
+    .pm-section {
+      padding: 36px 0;
+
+      .sec-title-row {
+        gap: 12px;
+        .sec-index { font-size: 36px; }
+        h3 { font-size: 20px; }
+        .sec-guide { font-size: 13px; }
+      }
+
+      .sec-body {
+        &.image-right,
+        &.image-left {
+          grid-template-columns: 1fr;
+
+          .sec-img { order: 0; }
+          .policy-grid { order: 1; }
+        }
+
+        .sec-img img { height: 200px; }
+      }
+
+      // 政策网格：两列 → 单列
+      .policy-grid {
+        grid-template-columns: 1fr;
+
+        .policy-card {
+          padding: 16px;
+          h4 { font-size: 14px; }
+          p  { font-size: 13px; }
+        }
+      }
+    }
+
+    // 底部说明
+    .pm-footer-note {
+      padding: 24px 0;
+      .note-bar p { font-size: 13px; }
+    }
+  }
+}

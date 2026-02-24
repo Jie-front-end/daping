@@ -3,6 +3,9 @@
   width: 100vw;
   overflow: hidden;
   position: relative;
+  /* 阻止移动端触摸拖拽导致整个页面位移 */
+  touch-action: none;
+  -webkit-overflow-scrolling: touch;
 
   .basic-container {
     background-repeat: no-repeat !important;

@@ -1,734 +1,399 @@
 import * as echarts from 'echarts';
 
-export function totalEnergy() {
-  const chart = echarts.init(document.querySelector('.chart-total-energy') as HTMLElement);
-  chart.setOption({
+// 与现有页面保持一致的颜色
+var fontColor = "#D8DBDF";
+var axisColor = "#397cbc";
+
+// ── 年度碳排放：光滑面积图（2025年7-12月）──────────────────
+export function tanhPaiFn() {
+  const chart = echarts.init(document.querySelector('.chart-tanh-pai') as HTMLElement);
+  const months = ['7月', '8月', '9月', '10月', '11月', '12月'];
+  const values = [1735.14, 1759.01, 1711.17, 1725.23, 1697.12, 1687.39];
+
+  const option = {
+    grid: { left: 0, right: 20, top: 36, bottom: 0, containLabel: true },
+    tooltip: {
+      show: true, trigger: 'axis',
+      backgroundColor: 'rgba(2,10,30,0.92)',
+      borderColor: '#0af',
+      textStyle: { color: '#c8e8ff', fontSize: 20 },
+    },
     legend: {
-      show: true,
-      x: "center",
-      y: 0,
-      icon: "stack",
-      itemWidth: 12,
-      itemHeight: 6,
-      itemGap: 30,
-      textStyle: {
-        color: "#D8DBDF",
-        fontSize: 22
-      },
-      data: [
-        "电力生产",
-        "原油加工及石油制品制造",
-        "石油开采",
-        "热力生产和供应",
-        "其他"
-      ],
+      show: true, right: 16, top: 6,
+      icon: 'line',
+      itemWidth: 28, itemHeight: 3,
+      textStyle: { color: fontColor, fontSize: 19 },
+      data: ['碳排放量'],
     },
-    grid: {
-      left: 0,
-      right: 0,
-      bottom: '3%',
-      containLabel: true
-    },
-    xAxis: {
+    xAxis: [{
       type: 'category',
       boundaryGap: false,
-      data: [
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02"
-      ],
-      axisLine: {
-        show: true,
-        lineStyle: {
-          color: "#384267",
-        },
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 21 },
+      splitLine: { show: false },
+      data: months,
+    }],
+    yAxis: [{
+      type: 'value',
+      min: 0,
+      max: 2100,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 19 },
+      splitLine: { lineStyle: { color: 'rgba(56,66,103,0.8)', width: 1, type: 'dashed' }, show: true },
+    }],
+    series: [{
+      name: '碳排放量',
+      type: 'line',
+      smooth: true,
+      symbol: 'none',
+      lineStyle: { color: '#1acaf0', width: 3, shadowColor: 'rgba(26,202,240,0.6)', shadowBlur: 8 },
+      itemStyle: { color: '#1acaf0' },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(26,202,240,0.65)' },
+          { offset: 0.6, color: 'rgba(26,202,240,0.15)' },
+          { offset: 1, color: 'rgba(7,44,90,0.05)' },
+        ]),
       },
-      axisLabel: {
-        fontSize: 18,
-        color: '#D8DBDF'
-      }
+      data: values,
+    }],
+  };
+  chart.setOption(option);
+}
+
+// ── 碳足迹 3D 柱状图（pictorialBar 椭圆顶底面 + 渐变柱体）──
+export function ccerHuanFn() {
+  const chart = echarts.init(document.querySelector('.chart-ccer-huan') as HTMLElement);
+  const categories = ['电', '热量', '冷量', '水', '天然气', '光伏发电', '绿植碳汇', '太阳能', '地源热泵'];
+  const values = [1400, 1500, 800, 1650, 1750, 2400, 1900, 1550, 1300];
+
+  // 前5项排放源：橙红渐变；后4项清洁/减排：青蓝渐变
+  const getColor = (params: any) => {
+    if (params.dataIndex < 5) {
+      return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        { offset: 0, color: '#FF6B35' },
+        { offset: 1, color: '#e83030' },
+      ]);
+    }
+    return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+      { offset: 0, color: '#1acaf0' },
+      { offset: 1, color: '#0e9abe' },
+    ]);
+  };
+  const getCapColor = (params: any) => {
+    if (params.dataIndex < 5) {
+      return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        { offset: 0, color: '#FF9A22' },
+        { offset: 1, color: '#FF6B35' },
+      ]);
+    }
+    return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+      { offset: 0, color: '#12B9DB' },
+      { offset: 1, color: '#6F8EF2' },
+    ]);
+  };
+
+  chart.setOption({
+    title: { text: '单位: Kg', left: 16, top: 6, textStyle: { color: fontColor, fontSize: 17 } },
+    tooltip: { trigger: 'axis', textStyle: { color: '#fff', fontSize: 19 }, backgroundColor: 'rgba(0,30,70,0.85)' },
+    grid: { left: 0, right: 20, top: 38, bottom: 0, containLabel: true },
+    xAxis: {
+      type: 'category',
+      data: categories,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 18, margin: 14 },
     },
     yAxis: {
       type: 'value',
-      splitLine: {
-        lineStyle: {
-          color: '#384267',
-          width: 1,
-          type: 'dashed',
-        },
-        show: true,
-      },
-      axisLabel: {
-        fontSize: 18,
-        color: '#D8DBDF'
-      }
+      min: 0,
+      max: 3000,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 17 },
+      splitLine: { lineStyle: { color: '#384267', type: 'dashed' }, show: true },
     },
     series: [
+      // 底部椭圆面
       {
-        name: '电力生产',
-        type: 'line',
-        data: [100, 212, 300, 500, 400, 100, 100],
-        smooth: true,
-        showSymbol: false,
-        lineStyle: {
-          width: 4
-        }
+        type: 'pictorialBar',
+        symbolSize: [22, 9],
+        symbolOffset: [0, 5],
+        z: 12,
+        itemStyle: { color: getCapColor },
+        data: values.map(() => 1),
       },
+      // 柱体
       {
-        name: '原油加工及石油制品制造',
-        type: 'line',
-        data: [100, 200, 400, 300, 600, 400, 500],
-        smooth: true,
-        showSymbol: false,
-        lineStyle: {
-          width: 4
-        }
+        type: 'bar',
+        barWidth: 22,
+        itemStyle: { color: getColor, opacity: 0.85 },
+        data: values,
       },
+      // 顶部椭圆面
       {
-        name: '石油开采',
-        type: 'line',
-        data: [211, 112, 333, 400, 510, 211, 100],
-        smooth: true,
-        showSymbol: false,
-        lineStyle: {
-          width: 4
-        }
+        type: 'pictorialBar',
+        symbolSize: [22, 9],
+        symbolOffset: [0, -5],
+        symbolPosition: 'end',
+        z: 12,
+        itemStyle: { color: getCapColor },
+        data: values,
       },
-      {
-        name: '热力生产和供应',
-        type: 'line',
-        data: [400, 300, 700, 500, 400, 200, 300],
-        smooth: true,
-        showSymbol: false,
-        lineStyle: {
-          width: 4
-        }
-      },
-      {
-        name: '其他',
-        type: 'line',
-        data: [300, 200, 600, 300, 500, 100, 200],
-        smooth: true,
-        showSymbol: false,
-        lineStyle: {
-          width: 4
-        }
-      }
-    ]
-  
+    ],
   });
-};
+}
 
-export function industrialValueAdded() {
-  const chart = echarts.init(document.querySelector('.chart-industrial-value-added') as HTMLElement);
-  const military_statistics_data1 = [220, 100, 250, 145, 240, 130, 325, 155, 340, 250, 345, 240,];
-  const military_statistics_data2 = [310, 325, 155, 340, 110, 345, 240, 135, 325, 155, 340, 250,];
-  // const military_statistics_data3 = [345, 240, 135, 325, 155, 340, 250, 345, 240, 135, 325, 155];
-  var fontColor = "#D8DBDF";
-  var option = {
-    grid: {
-      left: "0",
-      right: "20",
-      top: 40,
-      bottom: "5%",
-      containLabel: true,
-    },
-    tooltip: {
-      show: true,
-      trigger: "item",
-    },
+// ── 广西光伏电价走势圆滑折线图（2021-2025）──────────────
+export function gxFdlFn() {
+  const chart = echarts.init(document.querySelector('.chart-gx-fdl') as HTMLElement);
+  const option = {
+    grid: { left: 0, right: 20, top: 46, bottom: 0, containLabel: true },
+    tooltip: { show: true, trigger: 'axis' },
     legend: {
-      show: true,
-      x: "center",
-      y: 0,
-      icon: "stack",
-      itemWidth: 10,
-      itemHeight: 10,
-      itemGap: 50,
-      textStyle: {
-        color: "#D8DBDF",
-        fontSize: 22
-      },
-      data: ["能耗", "电耗"],
+      show: true, x: 'center', y: 0, icon: 'rect',
+      itemWidth: 16, itemHeight: 7, itemGap: 40,
+      textStyle: { color: fontColor, fontSize: 22 },
+      data: ['分布式（元/度）', '集中式（元/度）'],
     },
-    xAxis: [
-      {
-        type: "category",
-        boundaryGap: false,
-        axisLabel: {
-          color: fontColor,
-          fontSize: 18
-        },
-        axisLine: {
-          show: true,
-          lineStyle: {
-            color: "#397cbc",
-          },
-        },
-        axisTick: {
-          show: false,
-        },
-        splitLine: {
-          show: false,
-          lineStyle: {
-            color: "red",
-          },
-        },
-        data: [
-          "2023-09",
-          "2023-10",
-          "2023-11",
-          "2023-12",
-          "2024-01",
-          "2024-02"
-        ],
-      },
-    ],
-    yAxis: [
-      {
-        type: "value",
-        min: 0,
-        max: 400,
-        axisLabel: {
-          formatter: "{value}",
-          textStyle: {
-            color: fontColor,
-            fontSize: 18
-          },
-        },
-        axisLine: {
-          lineStyle: {
-            color: "#27b4c2",
-          },
-        },
-        axisTick: {
-          show: false,
-        },
-        splitLine: {
-          lineStyle: {
-            color: '#384267',
-            width: 1,
-            type: 'dashed',
-          },
-          show: true,
-        },
-      },
-    ],
-    series: [
-      {
-        name: "能耗",
-        type: "line",
-        symbol: "circle",
-        symbolSize: 8,
-        smooth: true,
-
-        itemStyle: {
-          normal: {
-            color: "#0092f6",
-            lineStyle: {
-              color: "#0092f6",
-              width: 4,
-            },
-            areaStyle: {
-              //color: '#94C9EC'
-              color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
-                {
-                  offset: 0,
-                  color: "rgba(7,44,90,0.3)",
-                },
-                {
-                  offset: 1,
-                  color: "rgba(0,146,246,0.9)",
-                },
-              ]),
-            },
-          },
-        },
-        markPoint: {
-          itemStyle: {
-            normal: {
-              color: "red",
-            },
-          },
-        },
-        data: military_statistics_data1,
-      },
-      {
-        name: "电耗",
-        smooth: true,
-        type: "line",
-
-        symbol: "circle",
-        symbolSize: 8,
-
-        itemStyle: {
-          normal: {
-            color: "#00d4c7",
-            lineStyle: {
-              color: "#00d4c7",
-              width: 4,
-            },
-            areaStyle: {
-              //color: '#94C9EC'
-              color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
-                {
-                  offset: 0,
-                  color: "rgba(7,44,90,0.3)",
-                },
-                {
-                  offset: 1,
-                  color: "rgba(0,212,199,0.9)",
-                },
-              ]),
-            },
-          },
-        },
-        data: military_statistics_data2,
-      }
-    ],
-  };
-
-  chart.setOption(option);
-}
-
-export function energyPerUnitOutput() {
-  const chart = echarts.init(document.querySelector('.chart-energ-perUnit-output') as HTMLElement);
-  const option = {
-    "legend": {
-      "show": false
-    },
-    "color": [
-      "#63caff",
-      "#49beff",
-    ],
-    "grid": {
-      "containLabel": true,
-      "left": 20,
-      "right": 20,
-      "bottom": 10,
-      "top": 40
-    },
-    "xAxis": {
-      "axisLabel": {
-        "color": "#c0c3cd",
-        "fontSize": 18,
-        "interval": 0
-      },
-      "axisLine": {
-        "lineStyle": {
-          "color": "#384267",
-          "width": 1,
-          "type": "dashed"
-        },
-        "show": false
-      },
-      "data": [
-        "2023-09",
-        "2023-10",
-        "2023-11",
-        "2023-12",
-        "2024-01",
-        "2024-02"
-      ],
-      "type": "category"
-    },
-    "yAxis": {
-      "axisLabel": {
-        "color": "#D8DBDF",
-        "fontSize": 18
-      },
-      "splitLine": {
-        "show": true,
-        "lineStyle": {
-          "color": "#384267",
-          "type": "dashed"
-        }
-      },
-      "axisLine": {
-        "show": false
-      },
-      "name": ""
-    },
-    "series": [
-      {
-        "data": [
-          200,
-          85,
-          112,
-          50,
-          305,
-          150
-        ],
-        "type": "bar",
-        "barMaxWidth": "auto",
-        "barWidth": 30,
-        "itemStyle": {
-          "color": {
-            "x": 0,
-            "y": 0,
-            "x2": 0,
-            "y2": 1,
-            "type": "linear",
-            "global": false,
-            "colorStops": [
-              {
-                "offset": 0,
-                "color": "#0b9eff"
-              },
-              {
-                "offset": 1,
-                "color": "#63caff"
-              }
-            ]
-          }
-        },
-        "label": {
-          "show": false,
-          "position": "top",
-          "distance": 10,
-          "color": "#fff"
-        }
-      },
-      {
-        "data": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "type": "pictorialBar",
-        "barMaxWidth": "20",
-        "symbol": "diamond",
-        "symbolOffset": [
-          0,
-          "50%"
-        ],
-        "symbolSize": [
-          30,
-          15
-        ]
-      },
-      {
-        "data": [
-          200,
-          85,
-          112,
-          50,
-          305,
-          150
-        ],
-        "type": "pictorialBar",
-        "barMaxWidth": "20",
-        "symbolPosition": "end",
-        "symbol": "diamond",
-        "symbolOffset": [
-          0,
-          "-50%"
-        ],
-        "symbolSize": [
-          30,
-          12
-        ],
-        "zlevel": 2
-      }
-    ]
-  }
-  chart.setOption(option);
-}
-
-export function energyProportion(selector: string, value: number, barColor: string) {
-  const chart = echarts.init(document.querySelector(selector) as HTMLElement);
-  const option = {
-    // title: [{
-    //     text: '118',
-    //     // x: '50%',
-    //     // y: '46%',
-    //     textAlign: 'center',
-    //     textStyle: {
-    //         fontSize: '40',
-    //         fontWeight: '100',
-    //         color: '#D7E9F9',
-    //         textAlign: 'center',
-    //     },
-    // }],
-    polar: {
-      radius: ['85%', '73%'],
-      center: ['50%', '50%'],
-    },
-    angleAxis: {
-      max: 100,
-      show: false,
-    },
-    radiusAxis: {
+    xAxis: [{
       type: 'category',
-      show: true,
-      axisLabel: {
-        show: false,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 22 },
+      splitLine: { show: false },
+      data: ['2021', '2022', '2023', '2024', '2025'],
+    }],
+    yAxis: [{
+      type: 'value',
+      min: 0.25,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { formatter: (v: number) => v.toFixed(2), color: fontColor, fontSize: 20 },
+      splitLine: { lineStyle: { color: '#384267', width: 1, type: 'dashed' }, show: true },
+    }],
+    series: [
+      {
+        name: '分布式（元/度）',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 9,
+        lineStyle: { color: '#00FF96', width: 3 },
+        itemStyle: { color: '#00FF96' },
+        data: [0.4207, 0.4207, 0.4207, 0.4207, 0.4207],
       },
-      axisLine: {
-        show: false,
-
+      {
+        name: '集中式（元/度）',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 9,
+        lineStyle: { color: '#1acaf0', width: 3 },
+        itemStyle: { color: '#1acaf0' },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+            { offset: 0, color: 'rgba(7,44,90,0.2)' },
+            { offset: 1, color: 'rgba(26,202,240,0.35)' },
+          ]),
+        },
+        data: [0.4207, 0.38, 0.38, 0.38, 0.30],
       },
-      axisTick: {
-        show: false
-      },
-    },
-    series: [{
-      name: '',
-      type: 'bar',
-      startAngle: 90,
-      roundCap: false,
-      barWidth: 60,
-      showBackground: true,
-      backgroundStyle: {
-        color: '#43607a75',
-      },
-      data: [value],
-      coordinateSystem: 'polar',
-      itemStyle: {
-        normal: {
-          color: barColor
-        }
-      }
-    }
-
-    ]
+    ],
   };
-
   chart.setOption(option);
 }
 
-export function energyTop10() {
-  const chart = echarts.init(document.querySelector('.energy-top10') as HTMLElement);
-  var data = [
-    { "code": "aaa", "stock": "aaa", "fundPost": "21.987691" },
-    { "code": "bbb", "stock": "bbb", "fundPost": "20.377176" },
-    { "code": "ccc", "stock": "ccc", "fundPost": "19.127404" },
-    { "code": "ddd", "stock": "ddd", "fundPost": "18.40882" },
-    { "code": "eee", "stock": "eee", "fundPost": "17.980597" }
-  ]
-  function contains(arr: any, dst: any) {
-    var i = arr.length;
-    while ((i -= 1)) {
-      if (arr[i] == dst) {
-        return i;
-      }
-    }
-    return false;
-  }
+// ── CCER市场行情：3D柱体 + 圆滑折线 ─────────────────────
+export function ccerScFn() {
+  const chart = echarts.init(document.querySelector('.chart-ccer-sc') as HTMLElement);
+  const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  const volumes = [25, 18, 10, 28, 26, 20, 35, 40, 60, 100, 235, 288];
+  const prices = [107, 105, 100, 92, 88, 85, 82, 80, 78, 72, 65, 58];
 
+  const barBody = new echarts.graphic.LinearGradient(0, 0, 0.5, 0, [
+    { offset: 0, color: '#0e9abe' },
+    { offset: 1, color: '#1acaf0' },
+  ]);
+  const capColor = new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+    { offset: 0, color: '#12B9DB' },
+    { offset: 1, color: '#6F8EF2' },
+  ]);
 
-  var attackSourcesColor = [
-    new echarts.graphic.LinearGradient(0, 1, 1, 1, [
-      { offset: 0, color: "#EB3B5A" },
-      { offset: 1, color: "#FE9C5A" }
-    ]),
-    new echarts.graphic.LinearGradient(0, 1, 1, 1, [
-      { offset: 0, color: "#FA8231" },
-      { offset: 1, color: "#FFD14C" }
-    ]),
-    new echarts.graphic.LinearGradient(0, 1, 1, 1, [
-      { offset: 0, color: "#F7B731" },
-      { offset: 1, color: "#FFEE96" }
-    ]),
-    new echarts.graphic.LinearGradient(0, 1, 1, 1, [
-      { offset: 0, color: "#395CFE" },
-      { offset: 1, color: "#2EC7CF" }
-    ])
-  ];
-  var attackSourcesColor1 = [
-    "#EB3B5A",
-    "#FA8231",
-    "#F7B731",
-    "#3860FC",
-    "#1089E7",
-    "#F57474",
-    "#56D0E3",
-    "#1089E7",
-    "#F57474",
-    "#1089E7",
-    "#F57474",
-    "#F57474"
-  ];
-  var attaData: any = [];
-  var attaName: any = [];
-  var topName: any = []
-  data.forEach((it, index) => {
-    attaData[index] = parseFloat(it.fundPost).toFixed(2);
-    attaName[index] = it.stock;
-    topName[index] = `${it.code} ${it.stock}`
-  });
-  var salvProMax = []; //背景按最大值
-  for (let i = 0; i < attaData.length; i++) {
-    salvProMax.push(attaData[0]);
-  }
-  function attackSourcesDataFmt(sData: any) {
-    var sss: any = [];
-    sData.forEach(function (item: any, i: any) {
-      let itemStyle = {
-        color: i > 3 ? attackSourcesColor[3] : attackSourcesColor[i]
-      };
-      sss.push({
-        value: item,
-        itemStyle: itemStyle
-      });
-    });
-    return sss;
-  }
-
-  var option = {
-    tooltip: {
-      show: false,
-      textStyle: {
-        fontSize: 18
-      }
-    },
-    color: ["#F7B731"],
+  const option = {
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { color: fontColor, fontSize: 18 } },
     legend: {
-      pageIconSize: [12, 12],
-      itemWidth: 20,
-      itemHeight: 10,
-      textStyle: {
-        fontSize: 22,
-        color: "#fff"
-      },
-      show: false,
-      selectedMode: false,
-      data: ["个人所得(亿元)"]
+      show: true, x: 'center', y: 0, icon: 'rect',
+      itemWidth: 14, itemHeight: 7, itemGap: 40,
+      textStyle: { color: fontColor, fontSize: 22 },
+      data: ['成交量（万吨）', '均价（元/吨）'],
     },
-    grid: {
-      left: 0,
-      right: 0,
-      width: "80%",
-      bottom: "2%",
-      top: 0,
-      containLabel: true
-    },
-    xAxis: {
-      type: "value",
-
-      splitLine: {
-        show: false
-      },
-      axisLabel: {
-        show: false
-      },
-      axisTick: {
-        show: false
-      },
-      axisLine: {
-        show: false
-      }
-    },
+    grid: { left: 0, right: 50, top: 48, bottom: 0, containLabel: true },
+    xAxis: [{
+      type: 'category',
+      axisTick: { show: false },
+      axisLine: { show: false },
+      axisLabel: { color: fontColor, fontSize: 19 },
+      splitLine: { show: false },
+      data: months,
+    }],
     yAxis: [
       {
-        type: "category",
-        inverse: true,
-        axisLine: {
-          show: false
-        },
-        axisTick: {
-          show: false
-        },
-        axisPointer: {
-          label: {
-            show: true,
-          }
-        },
-        pdaaing: [5, 0, 0, 0],
-        postion: "left",
-        data: attaName,
-        axisLabel: {
-          show: false // 将排名的轴标签设置为不显示
-        }
+        type: 'value',
+        name: '万吨',
+        nameTextStyle: { color: fontColor, fontSize: 18 },
+        axisTick: { show: false },
+        axisLine: { show: false },
+        axisLabel: { color: fontColor, fontSize: 18 },
+        splitLine: { lineStyle: { color: '#384267', type: 'dashed' }, show: true },
       },
       {
-        type: "category",
-        inverse: true,
-        axisTick: "none",
-        axisLine: "none",
-        show: true,
-        position: "left",
-        axisLabel: {
-          textStyle: {
-            color: "red",
-            fontSize: 18
-          }
-        },
-        data: attackSourcesDataFmt(attaName)
-      },
-      {//名称
-        type: 'category',
-        offset: -10,
-        position: "left",
-        axisLine: {
-          show: false
-        },
-        inverse: false,
-        axisTick: {
-          show: false
-        },
-        axisLabel: {
-          interval: 0,
-          color: ["#fff"],
-          align: "left",
-          verticalAlign: "bottom",
-          lineHeight: 40,
-          fontSize: 18
-        },
-        data: topName
+        type: 'value',
+        name: '元/吨',
+        nameTextStyle: { color: fontColor, fontSize: 18 },
+        axisTick: { show: false },
+        axisLine: { show: false },
+        axisLabel: { color: fontColor, fontSize: 18 },
+        splitLine: { show: false },
       },
     ],
     series: [
+      // 底部圆面
       {
-        zlevel: 1,
-        name: "个人所得(亿元)",
-        type: "bar",
-        barWidth: "15px",
-        animationDuration: 1500,
-        data: attackSourcesDataFmt(attaData),
-        align: "center",
+        type: 'pictorialBar',
+        yAxisIndex: 0,
+        symbolSize: [18, 7],
+        symbolOffset: [0, 4],
+        z: 12,
+        itemStyle: { color: capColor },
+        data: volumes.map(() => 1),
+      },
+      // 柱体
+      {
+        name: '成交量（万吨）',
+        type: 'bar',
+        yAxisIndex: 0,
+        barWidth: 18,
+        itemStyle: { color: barBody, opacity: 0.85 },
+        data: volumes,
+      },
+      // 顶部圆面
+      {
+        type: 'pictorialBar',
+        yAxisIndex: 0,
+        symbolSize: [18, 7],
+        symbolOffset: [0, -4],
+        symbolPosition: 'end',
+        z: 12,
+        itemStyle: { color: capColor },
+        data: volumes,
+      },
+      // 圆滑折线
+      {
+        name: '均价（元/吨）',
+        type: 'line',
+        yAxisIndex: 1,
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 7,
+        lineStyle: { color: '#00FF96', width: 3 },
+        itemStyle: { color: '#00FF96' },
+        data: prices,
+        z: 20,
+      },
+    ],
+  };
+  chart.setOption(option);
+}
+
+// ── 碳减排量横向条形图（2025年7-12月）────────────────
+export function tanJpFn() {
+  const chart = echarts.init(document.querySelector('.chart-tan-jp') as HTMLElement);
+  const months = ['12月', '11月', '10月', '9月', '8月', '7月'];
+  const values = [1100, 1080, 1200, 1150, 1020, 950];
+
+  var option = {
+    grid: { left: 0, right: 20, top: 10, bottom: 0, containLabel: true },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      textStyle: { color: fontColor, fontSize: 20 },
+    },
+    xAxis: [{
+      type: 'value',
+      min: 800,
+      max: 1400,
+      axisLabel: { color: fontColor, fontSize: 20 },
+      axisLine: { lineStyle: { color: axisColor } },
+      axisTick: { show: false },
+      splitLine: { lineStyle: { color: '#384267', type: 'dashed' }, show: true },
+    }],
+    yAxis: [{
+      type: 'category',
+      data: months,
+      axisLabel: { color: fontColor, fontSize: 24 },
+      axisLine: { lineStyle: { color: axisColor } },
+      axisTick: { show: false },
+    }],
+    series: [
+      { // 底部椭圆片
+        name: '',
+        type: 'pictorialBar',
+        symbolSize: [10, 18],
+        symbolOffset: [-5, 0],
+        z: 12,
+        symbolPosition: 'start',
         itemStyle: {
-          normal: {
-            barBorderRadius: 0
-          }
+          color: function () {
+            return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: '#12B9DB' },
+              { offset: 1, color: '#6F8EF2' },
+            ]);
+          },
+        },
+        data: values.map(() => 1),
+      },
+      {
+        name: '碳减排量（万吨）',
+        type: 'bar',
+        barWidth: 18,
+        itemStyle: {
+          color: function () {
+            return new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+              { offset: 0, color: '#1acaf0' },
+              { offset: 1, color: '#0e9abe' },
+            ]);
+          },
+          opacity: 0.85,
         },
         label: {
-          show: false,
-          fontSize: 18,
-          color: "#fff",
-          textBorderWidth: 2,
-          padding: [2, 0, 0, 0]
-        }
-      },
-      {
-        name: "个人所得(亿元)",
-        type: "bar",
-        barWidth: 15,
-        barGap: "-100%",
-        margin: "20",
-        data: salvProMax,
-        textStyle: {
-          fontSize: 18,
-          color: "#fff"
+          show: true,
+          position: 'right',
+          color: fontColor,
+          fontSize: 22,
+          formatter: '{c} 万吨',
         },
+        data: values,
+      },
+      { // 顶部椭圆片
+        name: '',
+        type: 'pictorialBar',
+        symbolSize: [10, 18],
+        symbolOffset: [5, 0],
+        z: 12,
+        symbolPosition: 'end',
         itemStyle: {
-          normal: {
-            color: "#05325F",
-            fontSize: 18,
-            barBorderRadius: 0
+          color: function () {
+            return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: '#12B9DB' },
+              { offset: 1, color: '#6F8EF2' },
+            ]);
           },
-        }
-      }
-    ]
+        },
+        data: values,
+      },
+    ],
   };
   chart.setOption(option);
 }
-

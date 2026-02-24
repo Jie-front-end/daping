@@ -1,342 +1,483 @@
-.district-level {
+// ── 全屏背景修复 ─────────────────────────────────────────
+.screen-out-box {
+  background: #010d22 !important;
+}
+
+// ── 整体三列布局 ─────────────────────────────────────────
+.carbon-board {
   width: 100%;
   height: 100%;
   display: flex;
-  justify-content: space-between;
+  flex-direction: row;
+  gap: 20px;
 
-  .dl-left,
-  .dl-right {
-    width: 810px;
-    height: 100%;
+  // ── 公共卡片增强（覆盖 Skeleton 默认样式）─────────────
+  .doudou-card {
+    background: linear-gradient(135deg, rgba(0,20,55,0.9) 0%, rgba(0,10,35,0.95) 100%) !important;
+    border: 1px solid rgba(0,140,255,0.25) !important;
+    box-shadow:
+      0 0 20px rgba(0,100,255,0.12),
+      inset 0 0 30px rgba(0,60,160,0.08) !important;
+    backdrop-filter: blur(6px);
 
-    .doudou-card {
+    // 标题发光
+    .nc-ct-span {
+      text-shadow: 0 0 12px rgba(100,200,255,0.6);
+    }
+  }
+}
+
+// ── 左列 ─────────────────────────────────────────────────
+.cb-left {
+  width: 810px;
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// 左右列所有卡片均等分（各占约33%）
+.cb-card-news,
+.cb-card-basic,
+.cb-card-carbon,
+.cb-card-footprint,
+.cb-card-flex {
+  flex: 1;
+  min-height: 0;
+}
+
+// 年度碳排放：内部需要 flex 布局使关键指标+图表自适应
+.cb-card-carbon {
+  display: flex;
+  flex-direction: column;
+
+  .nc-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .chart-tanh-pai {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+}
+
+// ── 中间列 ────────────────────────────────────────────────
+.cb-center {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .cb-map-wrap {
+    flex: 6;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0,140,255,0.22);
+    box-shadow:
+      0 0 30px rgba(0,120,255,0.18),
+      inset 0 0 40px rgba(0,50,140,0.12);
+    background: linear-gradient(160deg, rgba(0,18,50,0.95) 0%, rgba(0,8,28,0.98) 100%);
+  }
+
+  .cb-card-ccer {
+    flex: 4;
+    min-height: 0;
+  }
+}
+
+// ── 右列 ──────────────────────────────────────────────────
+.cb-right {
+  width: 810px;
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ── 新闻滚动 ──────────────────────────────────────────────
+.news-ticker-wrap {
+  height: 100%;
+  overflow: hidden;
+}
+
+.news-scroll {
+  animation: newsScroll 30s linear infinite;
+  &:hover { animation-play-state: paused; }
+}
+
+.news-scroll-short {
+  animation-duration: 20s;
+}
+
+.news-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 5px 18px;
+
+  .news-dot {
+    color: #00d4ff;
+    font-size: 16px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    margin-top: 5px;
+    filter: drop-shadow(0 0 4px #00d4ff);
+  }
+
+  .news-text {
+    color: #c0dcf0;
+    font-size: 22px;
+    line-height: 1.55;
+  }
+}
+
+@keyframes newsScroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+// ── 基本概况（参考图：2x2主指标 + 4个电压等级）──────────
+.basic-info {
+  padding: 12px 24px 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  .bi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  // 单个指标格子：左图标 + 右文字（对齐参考图样式）
+  .bi-metric {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, rgba(0,40,100,0.5), rgba(0,20,60,0.65));
+    border: 1px solid rgba(0,120,255,0.28);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 0 10px rgba(0,100,255,0.08);
+  }
+
+  // 图标容器：公共样式
+  .bi-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: rgba(0,100,200,0.22);
+    border: 1px solid rgba(0,180,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  // 光伏面板图标（横线网格）
+  .bi-icon-1::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 20px;
+    background:
+      repeating-linear-gradient(
+        0deg, transparent 0px, transparent 6px, rgba(26,202,240,0.7) 6px, rgba(26,202,240,0.7) 7px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent 0px, transparent 8px, rgba(26,202,240,0.7) 8px, rgba(26,202,240,0.7) 9px
+      );
+    border: 1px solid #1acaf0;
+    box-shadow: 0 0 8px rgba(26,202,240,0.5);
+  }
+
+  // 分布式：三圆形
+  .bi-icon-2::before {
+    content: '❋';
+    font-size: 28px;
+    color: #1acaf0;
+    filter: drop-shadow(0 0 6px rgba(26,202,240,0.8));
+  }
+
+  // 台区：圆圈定位图标
+  .bi-icon-3::after {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #1acaf0;
+    box-shadow: 0 0 0 5px rgba(26,202,240,0.18), 0 0 12px rgba(26,202,240,0.5);
+  }
+
+  // 容量：漏斗
+  .bi-icon-4::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 22px solid #1acaf0;
+    filter: drop-shadow(0 0 6px rgba(26,202,240,0.8));
+  }
+
+  .bi-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .bi-label {
+    font-size: 20px;
+    color: #7fb8d8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bi-num {
+    font-size: 46px;
+    font-family: neirong;
+    line-height: 1;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+
+  .voltage-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .vi {
+    background: linear-gradient(135deg, rgba(0,40,100,0.5), rgba(0,20,55,0.7));
+    border: 1px solid rgba(0,120,255,0.3);
+    border-radius: 6px;
+    padding: 10px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,100,255,0.1), inset 0 0 10px rgba(0,60,160,0.08);
+
+    .vi-num {
+      font-size: 28px;
+      font-family: neirong;
+      line-height: 1;
+      color: #218FF7;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+
+    .vi-kv {
+      font-size: 18px;
+      color: #5090b8;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.tanh-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.tanh-stats {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid rgba(0,140,255,0.15);
+}
+.ts-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ts-label { font-size: 20px; color: #7fb8d8; }
+.ts-val { font-size: 26px; font-family: neirong; }
+.tanh-wrap .chart-tanh-pai { flex: 1; min-height: 0; width: 100%; }
+
+.tanh-wrap { height:100%; display:flex; flex-direction:column; }
+.tanh-stats { flex-shrink:0; display:flex; justify-content:space-around; padding:8px 16px 10px; border-bottom:1px solid rgba(0,140,255,0.15); }
+.ts-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.ts-label { font-size:20px; color:#7fb8d8; }
+.ts-val { font-size:26px; font-family:neirong; filter:drop-shadow(0 0 6px currentColor); }
+.chart-tanh-pai { flex:1; min-height:0; width:100%; }
+.bi-metric { display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,rgba(0,40,100,0.5),rgba(0,20,60,0.65)); border:1px solid rgba(0,120,255,0.28); border-radius:6px; padding:14px 16px; }
+.bi-icon { flex-shrink:0; width:52px; height:52px; border-radius:6px; background:rgba(0,100,200,0.22); border:1px solid rgba(0,180,255,0.28); display:flex; align-items:center; justify-content:center; font-size:26px; color:#1acaf0; }
+.bi-text { flex:1; display:flex; flex-direction:column; gap:5px; }
+.bi-label { font-size:20px; color:#7fb8d8; }
+.bi-num { font-size:46px; font-family:neirong; line-height:1; filter:drop-shadow(0 0 8px currentColor); }
+
+// ── tanh-wrap（年度碳排放汇总+面积图）────────────────────
+.tanh-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  .tanh-stats {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 16px 10px;
+    border-bottom: 1px solid rgba(0,140,255,0.15);
+  }
+  .ts-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    .ts-label { font-size: 20px; color: #7fb8d8; white-space: nowrap; }
+    .ts-val { font-size: 26px; font-family: neirong; filter: drop-shadow(0 0 6px currentColor); white-space: nowrap; }
+  }
+  .chart-tanh-pai { flex: 1; min-height: 0; width: 100%; }
+}
+
+// ── bi-metric（基本情况2x2网格项目）────────────────────────
+.bi-metric {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, rgba(0,40,100,0.5), rgba(0,20,60,0.65));
+  border: 1px solid rgba(0,120,255,0.28);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 0 10px rgba(0,100,255,0.08);
+  .bi-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: rgba(0,100,200,0.22);
+    border: 1px solid rgba(0,180,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #1acaf0;
+    filter: drop-shadow(0 0 6px rgba(26,202,240,0.7));
+  }
+  .bi-text { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .bi-label { font-size: 20px; color: #7fb8d8; }
+  .bi-num { font-size: 46px; font-family: neirong; line-height: 1; filter: drop-shadow(0 0 8px currentColor); }
+}
+
+// ── tanh-wrap ─────────────────────────────────────────────
+.tanh-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  .tanh-stats {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 16px 10px;
+    border-bottom: 1px solid rgba(0,140,255,0.15);
+  }
+  .ts-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .ts-label { font-size: 20px; color: #7fb8d8; white-space: nowrap; }
+  .ts-val { font-size: 26px; font-family: neirong; white-space: nowrap; }
+  .chart-tanh-pai { flex: 1; min-height: 0; width: 100%; }
+}
+
+// ── tanh-wrap ─────────────────────────────────────────────
+.tanh-wrap { height:100%; display:flex; flex-direction:column; }
+.tanh-stats { flex-shrink:0; display:flex; justify-content:space-around; padding:8px 16px 10px; border-bottom:1px solid rgba(0,140,255,0.15); }
+.ts-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.ts-label { font-size:20px; color:#7fb8d8; white-space:nowrap; }
+.ts-val { font-size:26px; font-family:neirong; white-space:nowrap; filter:drop-shadow(0 0 6px currentColor); }
+.chart-tanh-pai { flex:1; min-height:0; width:100%; }
+.bi-metric { display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,rgba(0,40,100,0.5),rgba(0,20,60,0.65)); border:1px solid rgba(0,120,255,0.28); border-radius:6px; padding:14px 16px; }
+.bi-icon { flex-shrink:0; width:52px; height:52px; border-radius:6px; background:rgba(0,100,200,0.22); border:1px solid rgba(0,180,255,0.28); display:flex; align-items:center; justify-content:center; font-size:26px; color:#1acaf0; }
+.bi-text { flex:1; display:flex; flex-direction:column; gap:5px; }
+.bi-label { font-size:20px; color:#7fb8d8; }
+.bi-num { font-size:46px; font-family:neirong; line-height:1; filter:drop-shadow(0 0 8px currentColor); }
+
+// ── 全屏按钮 ──────────────────────────────────────────────
+.tanh-wrap { height:100%; display:flex; flex-direction:column; }
+.tanh-stats { flex-shrink:0; display:flex; justify-content:space-around; padding:8px 16px 10px; border-bottom:1px solid rgba(0,140,255,0.15); }
+.ts-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.ts-label { font-size:20px; color:#7fb8d8; }
+.ts-val { font-size:26px; font-family:neirong; filter:drop-shadow(0 0 6px currentColor); }
+.chart-tanh-pai { flex:1; min-height:0; width:100%; }
+.bi-metric { display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,rgba(0,40,100,0.5),rgba(0,20,60,0.65)); border:1px solid rgba(0,120,255,0.28); border-radius:6px; padding:14px 16px; }
+.bi-icon { flex-shrink:0; width:52px; height:52px; border-radius:6px; background:rgba(0,100,200,0.22); border:1px solid rgba(0,180,255,0.28); display:flex; align-items:center; justify-content:center; font-size:26px; color:#1acaf0; }
+.bi-text { flex:1; display:flex; flex-direction:column; gap:5px; }
+.bi-label { font-size:20px; color:#7fb8d8; }
+.bi-num { font-size:46px; font-family:neirong; line-height:1; filter:drop-shadow(0 0 8px currentColor); }
+
+.cb-fullscreen-btn {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  z-index: 9999;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #91ccff;
+  background: rgba(0, 20, 60, 0.7);
+  border: 1px solid rgba(0, 140, 255, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
+  line-height: 1;
+  padding: 0;
+
+  &:hover {
+    color: #fff;
+    border-color: #3CAAFF;
+    background: rgba(0, 60, 160, 0.6);
+    box-shadow: 0 0 16px rgba(60, 170, 255, 0.5);
+  }
+}
+
+// ── 年度碳排放关键指标 ────────────────────────────────────
+.carbon-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid rgba(0,120,255,0.2);
+
+  .cm-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .cm-label {
+      font-size: 16px;
+      color: #91b8d4;
+    }
+
+    .cm-val {
       font-size: 20px;
-      font-family: Microsoft YaHei;
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 31px;
-      height: 30%;
+      font-family: neirong;
+      color: #00d4c7;
     }
-
-    .abnormal-data {
-      height: 130px;
-      overflow: hidden;
-
-      .doudou-row {
-        height: 35px;
-        background: #176d9e5f;
-        font-size: 17px;
-        font-family: Microsoft YaHei;
-        font-weight: 400;
-        color: #91CCFF;
-        padding-right: 10px;
-
-        &:not(:first-child) {
-          margin-top: 10px;
-        }
-
-        .doudou-col-1 {
-          img {
-            transform: translate(10px, 2px);
-          }
-        }
-
-        .doudou-col-8 {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-
-        .doudou-col-4 {
-          text-align: end;
-        }
-      }
-    }
-
-    .green-fangkong {
-      color: #91CCFF;
-      font-weight: 400;
-
-      .gf-icon {
-        position: relative;
-
-        img {
-          position: absolute;
-        }
-
-        img:nth-child(1) {
-          top: 20px;
-          left: 10px;
-          width: 190px;
-          height: 155px;
-          animation: breathingLamp 2s linear infinite;
-        }
-
-        img:nth-child(2) {
-          top: 10px;
-          left: 57px;
-        }
-
-        img:nth-child(3) {
-          top: 27px;
-          left: 76px;
-        }
-      }
-
-      .doudou-row {
-        justify-content: flex-start;
-
-        &:not(:first-child) {
-          margin-top: 20px;
-        }
-      }
-
-      .doudou-col-4 {
-        font-family: longzhoufeng;
-        font-size: 26px;
-      }
-    }
-
-    .planting-scale {
-      width: 100%;
-      height: 250px;
-
-      .doudou-col-5 {
-        height: 45px;
-        background: linear-gradient(1deg, rgba(33, 144, 247, 0.26) -7px, #ffffff00);
-        border-radius: 5px;
-        margin-top: 10px;
-        font-size: 17px;
-        font-family: Microsoft YaHei;
-        font-weight: 400;
-        color: #FFFFFF;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        span {
-          color: #0078FF;
-          font-size: 26px;
-          font-family: longzhoufeng;
-          margin: 0 10px;
-          transform: translateY(-2px);
-        }
-      }
-
-      .ps-chart {
-        height: calc(100% - 45px);
-        padding-top: 15px;
-      }
-    }
-  }
-
-  .dl-right {
-    .energy-analysis {
-      height: 100%;
-      display: flex;
-      padding: 20px 0;
-      .ea-img{
-        position: relative;
-        width: 45%;
-        height: 85%;
-        transform: translateX(64px);
-        img{
-          position: absolute;
-          &.ea-img1 {
-            width: 100%;
-            bottom: 101px;
-            // transform-style: preserve-3d;
-            // transform: rotateY(75deg);
-            animation: rotate1 2s linear infinite;
-          }
-          &.ea-img2 {
-            width: 80%;
-            bottom: 177px;
-            opacity: 0;
-            // transform: translate(12%);
-            // transform-style: preserve-3d;
-            // transform: translate(12%) rotateX(75deg);
-            animation: wave 1s linear infinite;
-            animation-delay: 2s;
-            animation-duration: 2s;
-            transform: translateX(27px);
-          }
-          &.ea-img3 {
-            width: 60%;
-            bottom: 145px;
-            opacity: 0;
-            // transform: translate(31%);
-            // transform-style: preserve-3d;
-            // transform: translate(31%) rotateX(75deg);
-            animation: wave 1s linear infinite;
-            animation-delay: 1s;
-            animation-duration: 2s;
-            transform: translateX(59px);
-          }
-          &.ea-img4 {
-            width: 40%;
-            bottom: 107px;
-            opacity: 0;
-            // transform: translate(69%);
-            // transform-style: preserve-3d;
-            // transform: translate(69%) rotateX(75deg);
-            animation: wave 1s linear infinite;
-            animation-delay: 0;
-            animation-duration: 2s;
-            transform: translateX(90px);
-            
-          }
-          &.ea-img5 {
-            width: 100%;
-            bottom: 0px;
-          }
-        }
-      }
-      .ea-value{
-        position: relative;
-        width: 65%;
-        height: 100%;
-        padding-left: 170px;
-        transform: translateY(11px);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        font-family: neirong;
-        .eav-item{
-          display: flex;
-          flex-direction: column;
-          color: #fff;
-          background-image: url('@/assets/village-level/qingyang/arr-bj.png');
-          background-size: 200px 100px;
-          background-repeat: no-repeat;
-          position: relative;
-          &::before{
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: -40px;
-            width: 40px;
-            height: 40px;
-            background-image: url('@/assets/village-level/qingyang/arr.png');
-            background-size: cover;
-          }
-          .eavi-title{
-            font-size: 26px;
-          }
-          .eavi-value{
-            font-size: 49px;
-            margin-top: 10px;
-            display: inline-block;
-            height: 51px;
-            line-height: 49px;
-          }
-          &:not(:first-child) {
-            margin-top: 64px;
-          }
-          &:nth-child(1) {
-            .eavi-value{
-              background-image: linear-gradient(to right, #1D80E0, #fff); /* 渐变背景图片 */
-              -webkit-background-clip: text; /* 使用文本作为背景剪裁区域 */
-              color: transparent; /* 设置文字颜色为透明 */
-            }
-          }
-          &:nth-child(2) {
-            .eavi-value{
-              background-image: linear-gradient(to right, #71F7AA, #fff); /* 渐变背景图片 */
-              -webkit-background-clip: text; /* 使用文本作为背景剪裁区域 */
-              color: transparent; /* 设置文字颜色为透明 */
-            }
-          }
-          &:nth-child(3) {
-            .eavi-value{
-              background-image: linear-gradient(to right, #D0FC66, #fff); /* 渐变背景图片 */
-              -webkit-background-clip: text; /* 使用文本作为背景剪裁区域 */
-              color: transparent; /* 设置文字颜色为透明 */
-            }
-          }
-        }
-      }
-    }
-
-    .energy-proportion {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      .ep-item{
-        width: 162px;
-        height: 162px;
-        background-image: url('@/assets/village-level/qingyang/circle-bj.png');
-        background-size: 100% 82%;
-        background-repeat: no-repeat;
-        position: relative;
-        .epi-proportion{
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          font-size: 40px;
-          transform: translate(-50%, -50%);
-        }
-        .epi-title{
-          position: absolute;
-          left: 50%;
-          bottom: -40px;
-          font-size: 28px;
-          transform: translateX(-50%);
-        }
-        .ep-item_3{
-          transform: rotate(90deg);
-        }
-      }
-    }
-
-    
-  }
-}
-
-@keyframes wave {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes rotate1 {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(20px);
-  }
-  0% {
-    transform: translateY(0);
-  }
-}
-@keyframes rotate2 {
-  0% {
-    transform: translateX(12%) rotateX(75deg) rotateZ(0);
-  }
-  100% {
-    transform: translateX(12%) rotateX(75deg) rotateZ(360deg);
-  }
-}
-@keyframes rotate3 {
-  0% {
-    transform: translateX(31%) rotateX(75deg) rotateZ(0);
-  }
-  100% {
-    transform: translateX(31%) rotateX(75deg) rotateZ(-360deg);
-  }
-}
-@keyframes rotate4 {
-  0% {
-    transform: translateX(69%) rotateX(-75deg) rotateZ(0);
-  }
-  100% {
-    transform: translateX(69%) rotateX(-75deg) rotateZ(360deg);
   }
 }

@@ -1,182 +1,598 @@
-.home_root {
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-  position: relative;
+.home-page {
+  min-height: calc(100vh - 64px);
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1a1a1a;
 
-  .container {
-    background-repeat: no-repeat !important;
-    background-size: 100% 100% !important;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform-origin: top left;
-    width: 3840px;
-    height: 2160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .hp-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
 
-    .back {
-      position: absolute;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: url("../../assets/common/bg4.png") no-repeat;
-      background-size: 100% 100%;
-      pointer-events: none;
-    }
+  // ===== Banner =====
+  .hp-banner {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
 
-    .swiper {
-      position: absolute;
-      top: 0;
-      width: 100%;
+    .home-swiper {
       height: 100%;
 
-      .swiper-wrapper {
+      .swiper-slide img {
         width: 100%;
         height: 100%;
-        display: -webkit-inline-box;
+        object-fit: cover;
+        display: block;
+      }
+    }
 
-        .swiper-slide {
-          width: 100%;
-          height: 100%;
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(3, 50, 32, 0.92) 0%,
+        rgba(4, 70, 45, 0.68) 50%,
+        rgba(4, 70, 45, 0.18) 100%
+      );
+      display: flex;
+      align-items: center;
+
+      .banner-label {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #a7f3d0;
+        margin-bottom: 18px;
+        font-weight: 500;
+      }
+
+      h1 {
+        font-size: 44px;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0 0 16px;
+        line-height: 1.2;
+        text-shadow: 0 2px 16px rgba(0,0,0,0.2);
+      }
+
+      p {
+        font-size: 16px;
+        color: rgba(255,255,255,0.78);
+        margin: 0 0 32px;
+        line-height: 1.8;
+      }
+
+      .banner-btns {
+        display: flex;
+        gap: 14px;
+
+        .btn-solid {
+          padding: 13px 32px;
+          background: #10b981;
+          color: white;
+          border: none;
+          font-size: 15px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+          letter-spacing: 0.5px;
+
+          &:hover { background: #059669; }
+        }
+
+        .btn-line {
+          padding: 13px 32px;
+          background: transparent;
+          color: white;
+          border: 1px solid rgba(255,255,255,0.6);
+          font-size: 15px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s;
+
+          &:hover { border-color: white; background: rgba(255,255,255,0.1); }
+        }
+      }
+    }
+  }
+
+  // ===== 统计 =====
+  .hp-stats {
+    background: #f8fafb;
+    border-bottom: 1px solid #e5e7eb;
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      padding: 30px 56px;
+    }
+
+    .stat-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .stat-num {
+        font-size: 38px;
+        font-weight: 800;
+        color: #065f46;
+        line-height: 1;
+        margin-bottom: 6px;
+        font-family: Georgia, serif;
+
+        em {
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          color: #059669;
+          margin-left: 2px;
+        }
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #6b7280;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+    }
+
+    .stat-div {
+      width: 1px;
+      height: 44px;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+  }
+
+  // ===== 平台简介 =====
+  .hp-intro {
+    padding: 72px 0;
+    background: white;
+
+    .intro-wrap {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .intro-text {
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0 0 22px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #10b981;
+        display: inline-block;
+      }
+
+      p {
+        font-size: 15px;
+        color: #374151;
+        line-height: 1.9;
+        margin: 0 0 16px;
+      }
+
+      .intro-nav {
+        display: flex;
+        gap: 24px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #f3f4f6;
+
+        .intro-link {
+          font-size: 14px;
+          color: #059669;
+          font-weight: 600;
+          cursor: pointer;
+          letter-spacing: 0.3px;
+          transition: color 0.2s;
+
+          &:hover { color: #047857; }
+        }
+      }
+    }
+
+    .intro-img img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  // ===== 核心服务 =====
+  .hp-services {
+    padding: 64px 0;
+    background: #f8fafb;
+
+    .sec-head {
+      margin-bottom: 36px;
+
+      h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0 0 6px;
+      }
+
+      p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+      }
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #e5e7eb;
+      border: 1px solid #e5e7eb;
+
+      .svc-card {
+        background: white;
+        cursor: pointer;
+        transition: all 0.28s;
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+          position: relative;
+          z-index: 1;
+          box-shadow: 0 0 0 1px #10b981 inset;
+
+          .svc-img img { transform: scale(1.04); }
+          .svc-more { color: #047857; }
+        }
+
+        .svc-img {
+          height: 180px;
+          overflow: hidden;
+          position: relative;
 
           img {
             width: 100%;
             height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+          }
+
+          .svc-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(4,60,38,0.35) 0%, transparent 60%);
+          }
+        }
+
+        .svc-body {
+          padding: 20px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+
+          .svc-sub {
+            font-size: 11px;
+            color: #059669;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+          }
+
+          h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #065f46;
+            margin: 0 0 10px;
+          }
+
+          p {
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.75;
+            margin: 0 0 14px;
+            flex: 1;
+          }
+
+          .svc-more {
+            font-size: 13px;
+            color: #059669;
+            font-weight: 600;
+            transition: color 0.2s;
+          }
+        }
+      }
+    }
+  }
+
+  // ===== 全宽插图 =====
+  .hp-fullimg {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fullimg-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 48, 30, 0.72);
+      display: flex;
+      align-items: center;
+
+      h3 {
+        font-size: 26px;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 10px;
+      }
+
+      p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.78);
+        margin: 0 0 22px;
+        max-width: 600px;
+        line-height: 1.7;
+      }
+
+      button {
+        padding: 11px 28px;
+        background: transparent;
+        color: white;
+        border: 1px solid rgba(255,255,255,0.7);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        letter-spacing: 0.5px;
+
+        &:hover { background: rgba(255,255,255,0.12); border-color: white; }
+      }
+    }
+  }
+
+  // ===== 底部新闻 + 驾驶舱 =====
+  .hp-bottom {
+    padding: 64px 0;
+    background: white;
+
+    .bottom-wrap {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 56px;
+
+      @media screen and (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    // 新闻
+    .news-panel {
+      h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0 0 24px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #10b981;
+        display: inline-block;
+      }
+
+      .news-list {
+        .news-item {
+          padding: 16px 0;
+          border-bottom: 1px solid #f3f4f6;
+          cursor: pointer;
+
+          &:last-child { border-bottom: none; }
+
+          &:hover .news-title { color: #059669; }
+
+          .news-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+
+            .news-tag {
+              font-size: 11px;
+              font-weight: 700;
+              padding: 2px 9px;
+              border: 1px solid;
+              border-radius: 2px;
+              letter-spacing: 0.3px;
+            }
+
+            .news-date {
+              font-size: 12px;
+              color: #9ca3af;
+            }
+          }
+
+          .news-title {
+            font-size: 14px;
+            color: #1f2937;
+            line-height: 1.6;
+            transition: color 0.2s;
           }
         }
       }
     }
 
-    .home_topbar {
-      position: absolute;
-      top: 0;
-      width: 50%;
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translateY(-8px);
-      font-size: 93px;
-      font-family: biaoti;
-      font-weight: 600;
-      color: #cfe2ff;
-      .logo {
-        width: 1000px;
-        transform: translate(15px, 0px);
+    // 驾驶舱
+    .dash-panel {
+      h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0 0 24px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #10b981;
+        display: inline-block;
       }
-    }
 
-    // .home_title {
-    //   top: 496px;
-    //   position: absolute;
-    //   overflow: hidden;
-
-    //   img {
-    //     animation: mask 3s; /* 设置动画名称和持续时间 */
-    //     animation-fill-mode: forwards; /* 动画结束后保持最后的状态 */
-    //     opacity: 0; /* 初始透明度为0 */
-    //   }
-    // }
-
-    @keyframes mask {
-      0% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 1;
-      }
-    }
-
-    .caidan {
-      position: absolute;
-      width: 100%;
-      top: 1208px;
-      padding: 0 306px;
-      box-sizing: border-box;
-      // height: 695px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      grid-gap: 154px;
-
-      .item {
-        position: relative;
+      .dash-list {
         display: flex;
-        align-items: center;
         flex-direction: column;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s;
+        gap: 1px;
+        background: #e5e7eb;
+        border: 1px solid #e5e7eb;
 
-        &:hover {
-          transform: scale(1.2);
+        .dash-card {
+          position: relative;
+          height: 100px;
+          overflow: hidden;
+          cursor: pointer;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+          }
+
+          .dash-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(3,30,20,0.82) 0%, rgba(3,30,20,0.45) 70%, transparent 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 12px;
+
+            .dash-title {
+              font-size: 15px;
+              font-weight: 700;
+              color: white;
+              white-space: nowrap;
+            }
+
+            .dash-desc {
+              font-size: 12px;
+              color: rgba(255,255,255,0.68);
+              flex: 1;
+            }
+
+            .dash-arrow {
+              font-size: 18px;
+              color: #a7f3d0;
+              font-weight: 700;
+              flex-shrink: 0;
+            }
+          }
+
+          &:hover img { transform: scale(1.06); }
+          &:hover .dash-overlay { background: linear-gradient(to right, rgba(3,40,25,0.9) 0%, rgba(3,40,25,0.55) 70%, rgba(3,40,25,0.1) 100%); }
         }
+      }
+    }
+  }
+}
 
-        img {
-          width: 100%;
-          height: 100%;
-        }
+// ═══════════════════════════════════════════════════════════
+//  首页移动端适配 ≤ 768px
+// ═══════════════════════════════════════════════════════════
+@media screen and (max-width: 768px) {
+  .home-page {
+    .hp-wrap {
+      padding: 0 16px;
+    }
 
-        span {
-          position: absolute;
-          top: 360px;
-          font-family: biaoti;
-          font-weight: 400;
-          font-size: 66px;
-          color: #e9edf5;
-          background: linear-gradient(
-            -45deg,
-            rgba(206, 213, 227, 1) 0%,
-            rgba(255, 255, 255, 1) 44.23828125%,
-            rgba(180, 195, 223, 1) 99.12109375%
-          );
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+    // Banner 缩小
+    .hp-banner {
+      height: 300px;
+
+      .banner-overlay {
+        h1 { font-size: 22px !important; }
+        p  { font-size: 13px !important; margin-bottom: 16px !important; }
+
+        .banner-btns {
+          flex-direction: column;
+          gap: 10px;
+          .btn-solid, .btn-line { padding: 10px 20px; font-size: 13px; }
         }
       }
     }
 
-    .tips {
-      position: absolute;
-      width: 100%;
-      padding: 0 115px;
-      top: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    // 统计数字
+    .hp-stats .stats-row {
+      padding: 16px 12px;
+      flex-wrap: wrap;
+      gap: 8px;
 
-      .date {
-        font-family: "neirong";
-        font-weight: 400;
-        font-size: 40px;
-        color: #cfe2ff;
+      .stat-item {
+        flex: 0 0 48%;
+        .stat-num { font-size: 24px; }
+        .stat-label { font-size: 11px; }
       }
 
-      .weather {
-        display: flex;
-        align-items: center;
-        font-family: "neirong";
-        font-weight: 400;
-        font-size: 40px;
-        color: #cfe2ff;
+      .stat-div { display: none; }
+    }
 
-        img {
-          width: 60px;
-          height: 60px;
-          margin-left: 24px;
+    // 简介区
+    .hp-intro {
+      padding: 36px 0;
+
+      .intro-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .intro-text {
+        h2 { font-size: 20px; }
+        p  { font-size: 14px; }
+        .intro-nav { flex-wrap: wrap; gap: 12px; }
+      }
+
+      .intro-img img { height: 200px; }
+    }
+
+    // 核心服务
+    .hp-services {
+      padding: 32px 0;
+
+      .sec-head h2 { font-size: 20px; }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+
+        .svc-card .svc-img { height: 140px; }
+        .svc-card .svc-body {
+          padding: 14px;
+          h3 { font-size: 15px; }
+          p  { font-size: 12px; }
         }
       }
     }
 
-    #canvasDian {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      pointer-events: none;
+    // 全宽插图
+    .hp-fullimg {
+      height: 200px;
+
+      .fullimg-overlay {
+        h3 { font-size: 18px; }
+        p  { font-size: 13px; }
+      }
+    }
+
+    // 底部
+    .hp-bottom {
+      padding: 32px 0;
+
+      .news-panel h3, .dash-panel h3 { font-size: 18px; }
     }
   }
 }

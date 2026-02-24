@@ -1,243 +1,161 @@
-
-import { defineComponent, reactive, onMounted, watchEffect, VueElement } from 'vue';
+import { defineComponent, onMounted, onBeforeUnmount, ref } from 'vue';
 import Skeleton from '@/components/Skeleton';
 import Card from '@/components/Card';
 import Map from './Map';
-import { totalEnergy, industrialValueAdded, energyPerUnitOutput, energyProportion, energyTop10 } from './chart';
-
+import { tanhPaiFn, ccerHuanFn, gxFdlFn, ccerScFn, tanJpFn } from './chart';
 import './style.less';
 
-interface AbnormalItem {
-  [key: string]: string
-}
+const NEWS_LIST = [
+  '【重磅】广西2025年光伏装机容量突破3000万千瓦，新能源装机占比达42%，位居全国前列',
+  '【市场】百色市水光互补项目成功并网，年发电量达50亿千瓦时，碳减排效益显著',
+  '【政策】广西发布碳减排专项行动方案，明确2030年前碳达峰路径',
+  '【数据】CCER市场2025年成交量884.41万吨，较上年大幅增长，成交均价70.76元/吨',
+  '【动态】柳州市工业园区完成绿色低碳改造，碳排放强度同比下降15%',
+  '【前沿】来宾市新能源储能基地一期投产，储能容量200MW，有效支撑光伏消纳',
+];
 
-interface State {
-  title?: string,
-  mapType?: string,
-  isInfoBox?: boolean
-}
+const METRICS = [
+  { iconCls: 'bi-icon-1', label: '光伏客户（户）',   value: '3,842',  color: '#1acaf0' },
+  { iconCls: 'bi-icon-2', label: '低压分布式（户）', value: '2,156',  color: '#1acaf0' },
+  { iconCls: 'bi-icon-3', label: '覆盖台区（个）',   value: '486',    color: '#1acaf0' },
+  { iconCls: 'bi-icon-4', label: '报装容量（kVA）',  value: '28,760', color: '#1acaf0' },
+];
+
+const VOLTAGE_DATA = [
+  { kv: '220kV 客户', value: '23',    color: '#218FF7' },
+  { kv: '110kV 客户', value: '46',    color: '#00FF96' },
+  { kv: '35kV 客户',  value: '193',   color: '#FFE16A' },
+  { kv: '10kV 客户',  value: '1,415', color: '#e85353' },
+];
+
+const TANH_STATS = [
+  { label: '总碳排放量',    value: '10,305.41 万吨',   color: '#1acaf0' },
+  { label: '较去年同期 ▼', value: '- 342.8 万吨',      color: '#00FF96' },
+  { label: '月均碳排放量',  value: '1,717.57 万吨/月', color: '#1acaf0' },
+];
 
 export default defineComponent(() => {
+  const isFullscreen = ref(false);
 
-  const state = reactive<State>({
-    title: '数字化全业务运营中心',
-    mapType: 'bg1',
-    isInfoBox: true
-  });
-
-  const getImageUrl = (name: string) => {
-    return new URL(`../../assets/village-level/qingyang/${name}`, import.meta.url).href
-  }
-  /**
-   * 告警信息弹出关闭动画
-   */
-  const showBoxAnimation = (type: 'show' | 'hide') => {
-    const box = document.querySelector('.message-info-modal') as VueElement;
-    if (!box) return;
-    box.style.top = '500px';
-    box.style.left = '377px';
-    box.style.transform = 'scale(0.1)';
-    box.style.opacity = '0.1';
-
-    function loop<T extends number>(top: T): void {
-      window.requestAnimationFrame(() => {
-        box.style.top = `${top}px`;
-        if (top > 300) loop(top - 10)
-      })
-    };
-    loop(500);
-
-    if (type === 'show') {
-      box.clientHeight;
-      box.style.top = '319px';
-      box.style.left = '586px';
-      box.style.transform = 'scale(1) ';
-      box.style.opacity = '1';
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
     }
   };
-  /**
-   * 监听某个状态的改变
-   */
-  watchEffect((onInvalidate)=>{
-    /**
-     * 当组件失效，watchEffect被主动停止或者副作用即将重新执行时，这个函数会执行
-     */
-    onInvalidate(()=>{})
-  },{
-    /**
-     * post: 在组件更新后触发，这样你就可以访问更新的 DOM。
-     * pre: 默认值，在组件更新前触发
-     * sync: 同步触发，低效
-     */
-    flush: 'post'
-  });
+
+  const onFullscreenChange = () => {
+    isFullscreen.value = !!document.fullscreenElement;
+  };
 
   onMounted(() => {
-    totalEnergy();
-    industrialValueAdded();
-    energyPerUnitOutput();
-    // energyTop10()
+    tanhPaiFn();
+    ccerHuanFn();
+    gxFdlFn();
+    ccerScFn();
+    tanJpFn();
+    document.addEventListener('fullscreenchange', onFullscreenChange);
   });
 
-  const ProgressBar = ({ label, value, max, color }: any) => (
-    <div style={{ marginBottom: '50px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
-        <span style={{ color: '#fff', fontSize: '28px', marginBottom: '5px' }}>{label}</span>
-        <span style={{
-          color: '#0084FF',
-          fontSize: '36px',
-          transform: 'translateY(32px)',
-          display: 'inline-block',
-          width: '186px',
-          fontFamily: 'neirong'
-          }}
-        >{value.toLocaleString()}</span>
-      </div>
-      <div style={{
-        height: '16px',
-        backgroundColor: '#3690ff1a',
-        borderRadius: 0,
-        width: 'calc(100% - 200px)'
-      }}>
-        <div style={{
-          height: '100%',
-          width: `${(value / max) * 100}%`,
-          backgroundColor: color,
-          borderRadius: 0,
-          background: `linear-gradient(-90deg, ${color}, #10F9FD)`,
-          transition: 'width 0.1s ease-in-out',
-        }} />
-      </div>
-    </div>
-  );
+  onBeforeUnmount(() => {
+    document.removeEventListener('fullscreenchange', onFullscreenChange);
+  });
 
-  const ProgressBarsPage = () => (
-    <div style={{
-      padding: '28px 16px 0 16px',
-      fontFamily:'Arial, sans-serif'
-    }}>
-      {[
-        { label:'中国石油天然气股份有限公司庆阳石化分公司', value :25034.4275, max :30000, color :'#3690FF'},
-        { label:'华池县惠源热力有限公司', value :2933.5887, max :3000, color :'#72D981'},
-        { label:'庆阳圣元环保电力有限公司', value :2445.9978, max :3000, color :'#FFFD7C'},
-        { label:'甘肃圣越农牧发展有限公司', value :2317.5982, max :3000, color :'#009CFF'},
-        { label:'甘肃华能天竣能源有限公司刘园子煤矿', value :1861.9947, max :3000, color :'#9469F4'},
-        // 根据需要添加更多的进度条
-      ].map((bar,i) => 
-         (<ProgressBar key={i} {...bar} />)
-       )}
-    </div>
-  );
+  return () => (
+    <Skeleton title="光伏碳电全景看板" mapType="bg2">
+      {/* 全屏按钮 */}
+      <button class="cb-fullscreen-btn" onClick={toggleFullscreen} title={isFullscreen.value ? '退出全屏' : '全屏展示'}>
+        {isFullscreen.value ? '⊠' : '⛶'}
+      </button>
 
-  return () => {
-    const { title, mapType } = state;
+      <div class="carbon-board">
 
-    return (
-      <Skeleton title={title} mapType={mapType}>
-        <div class="district-level">
-          <div class="dl-left">
-            <Card title="单位产值综合能耗分析">
-              <div
-                class="chart-energ-perUnit-output"
-                style="width: 100%;height: 100%"
-              />
-            </Card>
-            <Card
-              title="工业增加值能耗及电耗分析" style="margin-top: 30px;" class="abnormal-data-key"
-            >
-              <div
-                class="chart-industrial-value-added"
-                style="width: 100%;height: 100%"
-              />
-            </Card>
-            <Card title="各行业用能趋势" style="margin-top: 30px;">
-              <div
-                class="chart-total-energy"
-                style="width: 100%;height: 100%"
-              />
-            </Card>
-          </div>
-          <Map />
-          <div class="dl-right">
-            <Card title="能耗分析" style="height: 38%;">
-              <div class="energy-analysis">
-                <div class="ea-img">
-                  <img class="ea-img5" src={getImageUrl('base.png')} />
-                  <img class="ea-img1" src={getImageUrl('pic.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img2" src={getImageUrl('aperture-2.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img3" src={getImageUrl('aperture-1.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                  <img class="ea-img4" src={getImageUrl('aperture-3.png')} />
-                </div>
-                <div class="ea-value">
-                  <div class="eav-item">
-                    <span class="eavi-title">本月累计综合能耗</span>
-                    <span class="eavi-value">134492.39</span>
+        {/* 左列 */}
+        <div class="cb-left">
+
+          <Card title="光伏新闻" class="cb-card-news">
+            <div class="news-ticker-wrap">
+              <div class="news-scroll">
+                {[...NEWS_LIST, ...NEWS_LIST].map((item, i) => (
+                  <div class="news-row" key={i}>
+                    <span class="news-dot">◆</span>
+                    <span class="news-text">{item}</span>
                   </div>
-                  <div class="eav-item">
-                    <span class="eavi-title">去年同期累计综合能耗</span>
-                    <span class="eavi-value">183832.16</span>
+                ))}
+              </div>
+            </div>
+          </Card>
+
+          <Card title="基本情况" class="cb-card-basic">
+            <div class="basic-info">
+              <div class="bi-grid">
+                {METRICS.map((m, i) => (
+                  <div class="bi-metric" key={i}>
+                    <div class={`${m.iconCls} bi-icon`} />
+                    <div class="bi-text">
+                      <div class="bi-label">{m.label}</div>
+                      <div class="bi-num" style={{ color: m.color }}>{m.value}</div>
+                    </div>
                   </div>
-                  <div class="eav-item">
-                    <span class="eavi-title">本年累计综合能耗 </span>
-                    <span class="eavi-value">172123.22</span>
+                ))}
+              </div>
+              <div class="voltage-row">
+                {VOLTAGE_DATA.map((v, i) => (
+                  <div class="vi" key={i}>
+                    <span class="vi-num" style={{ color: v.color }}>{v.value}</span>
+                    <span class="vi-unit">户</span>
+                    <span class="vi-kv">{v.kv}</span>
                   </div>
-                </div>
+                ))}
               </div>
-            </Card>
-            <Card title="企业综合能耗排名top10" style="margin-top: 20px; height: 36%;">
-              <div class="energy-top10" style="width: 100%;height: 100%">
-                {ProgressBarsPage()}
-              </div>
-            </Card>
-            <Card title="各能源品种能耗占比" style="margin-top: 30px">
-              <div class="energy-proportion">
-                {
-                  [
-                    {title: '煤', value: 15, color: '#3699F4'},
-                    {title: '气', value: 20, color: '#57DA8C'},
-                    {title: '电', value: 15, color: '#FFF47C'},
-                    {title: '油', value: 50, color: '#436CE0'}
-                  ].map((item, index) => {
-                    return (
-                      <div class="ep-item">
-                        <div
-                          class={`ep-item_${index}`}
-                          style="width: 100%; height: 100%"
-                        >
-                          {
-                            setTimeout(() => {
-                              energyProportion(`.ep-item_${index}`, item.value, item.color)
-                            }, 0)
-                          }
-                        </div>
-                        <span class="epi-proportion">
-                          {parseFloat((item.value / 100 * 100).toFixed(2).toString())}%
-                        </span>
-                        <span class="epi-title">{item.title}</span>
-                      </div>
-                    )
-                  })
-                }
-              </div>
-            </Card>
-          </div>
+            </div>
+          </Card>
+
+          <Card title="广西集中式光伏电价走势（2021-2025）" class="cb-card-flex">
+            <div class="chart-gx-fdl" style="width:100%;height:100%;" />
+          </Card>
+
         </div>
-      </Skeleton>
-    )
-  }
-})
+
+        {/* 中间：地图 + CCER */}
+        <div class="cb-center">
+          <div class="cb-map-wrap">
+            <Map />
+          </div>
+          <Card title="CCER 市场行情（2025年度）" class="cb-card-ccer">
+            <div class="chart-ccer-sc" style="width:100%;height:100%;" />
+          </Card>
+        </div>
+
+        {/* 右列 */}
+        <div class="cb-right">
+
+          <Card title="年度碳排放（2025年7-12月）" class="cb-card-flex">
+            <div class="tanh-wrap">
+              <div class="tanh-stats">
+                {TANH_STATS.map((s, i) => (
+                  <div class="ts-item" key={i}>
+                    <div class="ts-label">{s.label}</div>
+                    <div class="ts-val" style={{ color: s.color }}>{s.value}</div>
+                  </div>
+                ))}
+              </div>
+              <div class="chart-tanh-pai" />
+            </div>
+          </Card>
+
+          <Card title="碳足迹" class="cb-card-flex">
+            <div class="chart-ccer-huan" style="width:100%;height:100%;" />
+          </Card>
+
+          <Card title="碳减排量（2025年7-12月）" class="cb-card-flex">
+            <div class="chart-tan-jp" style="width:100%;height:100%;" />
+          </Card>
+
+        </div>
+
+      </div>
+    </Skeleton>
+  );
+});
