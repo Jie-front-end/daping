@@ -103,8 +103,10 @@ export default defineComponent(() => {
               <div class="voltage-row">
                 {VOLTAGE_DATA.map((v, i) => (
                   <div class="vi" key={i}>
-                    <span class="vi-num" style={{ color: v.color }}>{v.value}</span>
-                    <span class="vi-unit">户</span>
+                    <div class="vi-num-line">
+                      <span class="vi-num" style={{ color: v.color }}>{v.value}</span>
+                      <span class="vi-unit">户</span>
+                    </div>
                     <span class="vi-kv">{v.kv}</span>
                   </div>
                 ))}

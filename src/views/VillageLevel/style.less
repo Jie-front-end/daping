@@ -1,6 +1,6 @@
-// ── 全屏背景修复 ─────────────────────────────────────────
+// ── 全屏背景（调亮一些）─────────────────────────────────
 .screen-out-box {
-  background: #010d22 !important;
+  background: #0d2040 !important;
 }
 
 // ── 整体三列布局 ─────────────────────────────────────────
@@ -11,10 +11,10 @@
   flex-direction: row;
   gap: 20px;
 
-  // ── 公共卡片增强（覆盖 Skeleton 默认样式）─────────────
+  // ── 公共卡片增强（略亮）────────────────────────────────
   .doudou-card {
-    background: linear-gradient(135deg, rgba(0,20,55,0.9) 0%, rgba(0,10,35,0.95) 100%) !important;
-    border: 1px solid rgba(0,140,255,0.25) !important;
+    background: linear-gradient(135deg, rgba(15,45,95,0.88) 0%, rgba(20,55,110,0.9) 100%) !important;
+    border: 1px solid rgba(0,140,255,0.3) !important;
     box-shadow:
       0 0 20px rgba(0,100,255,0.12),
       inset 0 0 30px rgba(0,60,160,0.08) !important;
@@ -37,9 +37,16 @@
   gap: 20px;
 }
 
-// 左右列所有卡片均等分（各占约33%）
-.cb-card-news,
-.cb-card-basic,
+// 左列：光伏新闻缩小一半，基本情况占用其缩减的高度，其余卡片均分
+.cb-card-news {
+  flex: 0.5;
+  min-height: 0;
+}
+.cb-card-basic {
+  flex: 1.5;
+  min-height: 0;
+}
+// 右列及左列电价卡片：均分
 .cb-card-carbon,
 .cb-card-footprint,
 .cb-card-flex {
@@ -79,11 +86,11 @@
     flex: 6;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid rgba(0,140,255,0.22);
+    border: 1px solid rgba(0,140,255,0.28);
     box-shadow:
       0 0 30px rgba(0,120,255,0.18),
-      inset 0 0 40px rgba(0,50,140,0.12);
-    background: linear-gradient(160deg, rgba(0,18,50,0.95) 0%, rgba(0,8,28,0.98) 100%);
+      inset 0 0 40px rgba(0,50,140,0.1);
+    background: linear-gradient(160deg, rgba(20,50,100,0.9) 0%, rgba(15,35,75,0.92) 100%);
   }
 
   .cb-card-ccer {
@@ -143,20 +150,22 @@
   100% { transform: translateY(-50%); }
 }
 
-// ── 基本概况（参考图：2x2主指标 + 4个电压等级）──────────
+// ── 基本概况（2x2 主指标 + 电压等级：60:40 比例，视觉平衡）────
 .basic-info {
-  padding: 12px 24px 16px;
+  padding: 16px 24px 20px;
   height: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 3fr 2fr;
+  gap: 20px;
   box-sizing: border-box;
+  min-height: 0;
 
   .bi-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px 24px;
-    flex: 1;
-    margin-bottom: 16px;
+    gap: 14px 20px;
+    min-height: 0;
+    align-content: stretch;
   }
 
   // 单个指标格子：左图标 + 右文字（对齐参考图样式）
@@ -259,35 +268,50 @@
 
   .voltage-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    flex-shrink: 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    min-height: 0;
+    align-content: stretch;
   }
 
   .vi {
     background: linear-gradient(135deg, rgba(0,40,100,0.5), rgba(0,20,55,0.7));
     border: 1px solid rgba(0,120,255,0.3);
-    border-radius: 6px;
-    padding: 10px 6px;
+    border-radius: 8px;
+    padding: 16px 12px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
     box-shadow: 0 0 10px rgba(0,100,255,0.1), inset 0 0 10px rgba(0,60,160,0.08);
+    min-height: 0;
+
+    .vi-num-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+    }
 
     .vi-num {
-      font-size: 28px;
+      font-size: 44px;
       font-family: neirong;
       line-height: 1;
       color: #218FF7;
-      margin-bottom: 4px;
       filter: drop-shadow(0 0 4px currentColor);
     }
 
+    .vi-unit {
+      font-size: 26px;
+      color: #7fb8d8;
+    }
+
     .vi-kv {
-      font-size: 18px;
+      font-size: 26px;
       color: #5090b8;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
   }
 }

@@ -64,11 +64,11 @@ export function greenLoanRingsFn() {
     ],
     series: [
       // 底部圆面
-      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [22, 9], symbolOffset: [0, 4], z: 12, itemStyle: { color: capColor }, data: newAdd.map(() => 1) },
+      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [32, 11], symbolOffset: [0, 4], z: 12, itemStyle: { color: capColor }, data: newAdd.map(() => 1) },
       // 柱体（新增）
       {
         name: '全年新增（万亿）',
-        type: 'bar', yAxisIndex: 0, barWidth: 22,
+        type: 'bar', yAxisIndex: 0, barWidth: 32,
         itemStyle: { color: barBody, opacity: 0.88 },
         label: {
           show: true, position: 'top', color: '#1acaf0', fontSize: 16, fontFamily: 'neirong',
@@ -77,7 +77,7 @@ export function greenLoanRingsFn() {
         data: newAdd,
       },
       // 顶部圆面
-      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [22, 9], symbolOffset: [0, -4], symbolPosition: 'end', z: 12, itemStyle: { color: capColor }, data: newAdd },
+      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [32, 11], symbolOffset: [0, -4], symbolPosition: 'end', z: 12, itemStyle: { color: capColor }, data: newAdd },
       // 折线（余额）
       {
         name: '年末余额（万亿）',
@@ -253,9 +253,9 @@ export function ccerMarketFn() {
       },
     ],
     series: [
-      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [18, 7], symbolOffset: [0, 4], z: 12, itemStyle: { color: capColor }, data: volumes.map(() => 1) },
-      { name: '成交量（万吨）', type: 'bar', yAxisIndex: 0, barWidth: 18, itemStyle: { color: barBody, opacity: 0.85 }, data: volumes },
-      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [18, 7], symbolOffset: [0, -4], symbolPosition: 'end', z: 12, itemStyle: { color: capColor }, data: volumes },
+      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [28, 9], symbolOffset: [0, 4], z: 12, itemStyle: { color: capColor }, data: volumes.map(() => 1) },
+      { name: '成交量（万吨）', type: 'bar', yAxisIndex: 0, barWidth: 28, itemStyle: { color: barBody, opacity: 0.85 }, data: volumes },
+      { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [28, 9], symbolOffset: [0, -4], symbolPosition: 'end', z: 12, itemStyle: { color: capColor }, data: volumes },
       { name: '均价（元/吨）', type: 'line', yAxisIndex: 1, smooth: true, symbol: 'circle', symbolSize: 7, lineStyle: { color: '#00FF96', width: 3 }, itemStyle: { color: '#00FF96' }, data: prices, z: 20 },
     ],
   });
@@ -359,13 +359,13 @@ export function metalIndexFn() {
     series: [
       {
         type: 'pictorialBar',
-        symbolSize: [8, 16], symbolOffset: [-4, 0], z: 12, symbolPosition: 'start',
+        symbolSize: [10, 24], symbolOffset: [-4, 0], z: 12, symbolPosition: 'start',
         itemStyle: { color: (p: any) => capColor(p.dataIndex) },
         data: values.map(() => 1),
       },
       {
         name: '价格（万元/吨）',
-        type: 'bar', barWidth: 16,
+        type: 'bar', barWidth: 24,
         itemStyle: {
           color: (p: any) => new echarts.graphic.LinearGradient(1, 0, 0, 0, [
             { offset: 0, color: colors[p.dataIndex] },
@@ -382,7 +382,7 @@ export function metalIndexFn() {
       },
       {
         type: 'pictorialBar',
-        symbolSize: [8, 16], symbolOffset: [4, 0], z: 12, symbolPosition: 'end',
+        symbolSize: [10, 24], symbolOffset: [4, 0], z: 12, symbolPosition: 'end',
         itemStyle: { color: (p: any) => capColor(p.dataIndex) },
         data: values,
       },

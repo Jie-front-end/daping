@@ -119,7 +119,7 @@ export function ccerHuanFn() {
       // 底部椭圆面
       {
         type: 'pictorialBar',
-        symbolSize: [22, 9],
+        symbolSize: [32, 11],
         symbolOffset: [0, 5],
         z: 12,
         itemStyle: { color: getCapColor },
@@ -128,14 +128,14 @@ export function ccerHuanFn() {
       // 柱体
       {
         type: 'bar',
-        barWidth: 22,
+        barWidth: 32,
         itemStyle: { color: getColor, opacity: 0.85 },
         data: values,
       },
       // 顶部椭圆面
       {
         type: 'pictorialBar',
-        symbolSize: [22, 9],
+        symbolSize: [32, 11],
         symbolOffset: [0, -5],
         symbolPosition: 'end',
         z: 12,
@@ -264,7 +264,7 @@ export function ccerScFn() {
       {
         type: 'pictorialBar',
         yAxisIndex: 0,
-        symbolSize: [18, 7],
+        symbolSize: [28, 9],
         symbolOffset: [0, 4],
         z: 12,
         itemStyle: { color: capColor },
@@ -275,7 +275,7 @@ export function ccerScFn() {
         name: '成交量（万吨）',
         type: 'bar',
         yAxisIndex: 0,
-        barWidth: 18,
+        barWidth: 28,
         itemStyle: { color: barBody, opacity: 0.85 },
         data: volumes,
       },
@@ -283,7 +283,7 @@ export function ccerScFn() {
       {
         type: 'pictorialBar',
         yAxisIndex: 0,
-        symbolSize: [18, 7],
+        symbolSize: [28, 9],
         symbolOffset: [0, -4],
         symbolPosition: 'end',
         z: 12,
@@ -340,7 +340,7 @@ export function tanJpFn() {
       { // 底部椭圆片
         name: '',
         type: 'pictorialBar',
-        symbolSize: [10, 18],
+        symbolSize: [12, 26],
         symbolOffset: [-5, 0],
         z: 12,
         symbolPosition: 'start',
@@ -357,7 +357,7 @@ export function tanJpFn() {
       {
         name: '碳减排量（万吨）',
         type: 'bar',
-        barWidth: 18,
+        barWidth: 26,
         itemStyle: {
           color: function () {
             return new echarts.graphic.LinearGradient(1, 0, 0, 0, [
@@ -379,7 +379,7 @@ export function tanJpFn() {
       { // 顶部椭圆片
         name: '',
         type: 'pictorialBar',
-        symbolSize: [10, 18],
+        symbolSize: [12, 26],
         symbolOffset: [5, 0],
         z: 12,
         symbolPosition: 'end',

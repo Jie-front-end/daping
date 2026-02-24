@@ -1,5 +1,6 @@
 import { defineComponent, onMounted, onBeforeUnmount, nextTick, ref } from 'vue';
 import * as echarts from 'echarts';
+import geoJson from './guangxi.json';
 import './style.less';
 
 const GUANGXI_CITIES = [
@@ -101,6 +102,15 @@ export default defineComponent({
         }).filter(Boolean);
       }
 
+      // 每个城市中心常驻显示数值（城市名由 geo 的 label 显示）
+      function valueLabelData() {
+        return currentData.map(item => {
+          const coord = geoCoordMap[item.name];
+          if (!coord) return null;
+          return [coord[0], coord[1], item.value, item.name];
+        }).filter(Boolean);
+      }
+
       return {
         backgroundColor: 'transparent',
         tooltip: {
@@ -189,8 +199,31 @@ export default defineComponent({
           } as any,
         ],
         series: [
-          // 地图着色
+          // 地图着色（城市名由上方 geo 的 label 显示）
           { type: 'map', map: MAP_NAME, geoIndex: 0, animation: false, data: currentData },
+          // 每个城市中心常驻显示数值（小点 + 标签，确保能渲染）
+          {
+            type: 'scatter',
+            coordinateSystem: 'geo',
+            geoIndex: 0,
+            zlevel: 4,
+            data: valueLabelData(),
+            symbol: 'circle',
+            symbolSize: 6,
+            itemStyle: { color: 'rgba(255,255,255,0.9)', borderColor: '#0af', borderWidth: 1 },
+            label: {
+              show: true,
+              position: 'bottom',
+              formatter: (params: any) => `${params.data[2]} ${unit}`,
+              color: '#fff',
+              fontSize: 14,
+              fontWeight: 'bold',
+              backgroundColor: 'rgba(0,25,50,0.85)',
+              padding: [3, 6],
+              borderRadius: 4,
+            },
+            silent: true,
+          },
           // 3D 柱状体主干
           {
             type: 'lines', coordinateSystem: 'geo', geoIndex: 0, zlevel: 5,
@@ -239,15 +272,11 @@ export default defineComponent({
 
     onMounted(async () => {
       try {
-        const resp = await fetch('https://geo.datav.aliyun.com/areas_v3/bound/450000_full.json');
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const geoJson = await resp.json();
-
-        echarts.registerMap(MAP_NAME, geoJson);
+        echarts.registerMap(MAP_NAME, geoJson as any);
 
         // 从 GeoJSON 提取城市中心坐标
         geoCoordMap = {};
-        (geoJson.features as any[]).forEach((v: any) => {
+        ((geoJson as any).features || []).forEach((v: any) => {
           const name: string = v.properties?.name;
           const cp: [number, number] = v.properties?.cp || v.properties?.center;
           if (name && cp) geoCoordMap[name] = cp;
@@ -255,7 +284,6 @@ export default defineComponent({
 
         mapReady.value = true;
 
-        // ★ 关键：等待 Vue 完成 DOM 更新后再初始化图表
         await nextTick();
 
         const el = document.querySelector('.gx-map-chart') as HTMLElement;
@@ -266,7 +294,7 @@ export default defineComponent({
       } catch (e: any) {
         console.warn('[GuangxiMap] 地图加载失败', e);
         errorMsg.value = `地图加载失败：${e?.message ?? e}`;
-        mapReady.value = true; // 仍然让容器可见，避免一直转圈
+        mapReady.value = true;
       }
     });
 

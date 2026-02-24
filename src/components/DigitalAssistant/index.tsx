@@ -55,7 +55,7 @@ function speak(text: string) {
 
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'zh-CN';
-  utter.rate = 1.2;   // 语速略快，活泼感
+  utter.rate = 1.1;   // 语速略快，活泼感
   utter.pitch = 1.8;   // 高音调，卡通感（0~2，默认1）
 
   // 优先选 Microsoft Xiaoxiao（微软小晓，童声女声）
