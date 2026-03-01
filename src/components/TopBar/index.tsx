@@ -40,7 +40,7 @@ export default defineComponent({
     return () => (
       <div class="top-bar">
         <div class="tb-title">
-          <span>智慧光伏金融服务一体化平台</span>
+          <span>智慧碳金融服务一体化系统</span>
         </div>
         <div class="tb-nav">
           {NAV_ITEMS.map(item => (

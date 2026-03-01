@@ -67,14 +67,33 @@
   white-space: pre-line;
 }
 
-// 打字中动画
+// 播报中：打字动画 + 停止按钮
+.da-speak-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 6px;
+}
 .da-typing {
   display: inline-block;
   color: #1acaf0;
   font-size: 18px;
   letter-spacing: 4px;
   animation: daTyping 0.8s infinite;
-  margin-right: 6px;
+}
+.da-stop-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: rgba(255, 107, 53, 0.95);
+  background: rgba(255, 107, 53, 0.15);
+  border: 1px solid rgba(255, 107, 53, 0.5);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover {
+    background: rgba(255, 107, 53, 0.3);
+    color: #ff6b35;
+  }
 }
 
 // 识别到的语音文字

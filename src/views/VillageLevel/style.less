@@ -37,14 +37,45 @@
   gap: 20px;
 }
 
-// 左列：光伏新闻缩小一半，基本情况占用其缩减的高度，其余卡片均分
+// 左列：基本情况再缩小20%，光伏新闻增加对应高度
+// 防止 nc-content 超出卡片区域
 .cb-card-news {
-  flex: 0.5;
+  flex: 0.8;
   min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .nc-content {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news-ticker-wrap {
+    flex: 1;
+    min-height: 0;
+  }
 }
 .cb-card-basic {
-  flex: 1.5;
+  flex: 1.2;
   min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .nc-content {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .basic-info {
+    overflow: auto;
+    min-height: 0;
+  }
 }
 // 右列及左列电价卡片：均分
 .cb-card-carbon,
@@ -83,9 +114,10 @@
   gap: 20px;
 
   .cb-map-wrap {
-    flex: 6;
+    flex: 6.4;
     min-height: 0;
     overflow: hidden;
+    position: relative;
     border: 1px solid rgba(0,140,255,0.28);
     box-shadow:
       0 0 30px rgba(0,120,255,0.18),
@@ -94,9 +126,33 @@
   }
 
   .cb-card-ccer {
-    flex: 4;
+    flex: 3.6;
     min-height: 0;
   }
+}
+
+// 地图板块顶部小标题（醒目、酷炫渐变、大号字体）
+.cb-map-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 16px 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(255,255,255,0.95), 0 0 48px rgba(255,200,100,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  letter-spacing: 10px;
+  background: linear-gradient(
+    105deg,
+    rgba(25,55,95,0.94) 0%,
+    rgba(18,95,120,0.9) 40%,
+    rgba(10,115,105,0.92) 100%
+  );
+  border-bottom: 1px solid rgba(20,180,200,0.45);
+  box-shadow: 0 4px 20px rgba(0,120,140,0.2), inset 0 1px 0 rgba(255,255,255,0.12);
 }
 
 // ── 右列 ──────────────────────────────────────────────────

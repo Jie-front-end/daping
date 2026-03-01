@@ -4,143 +4,131 @@ import * as echarts from 'echarts';
 var fontColor = "#D8DBDF";
 var axisColor = "#397cbc";
 
-// ── 年度碳排放：光滑面积图（2025年7-12月）──────────────────
+// ── 年度碳排放：环形图（2025年7-12月）────────────────
 export function tanhPaiFn() {
   const chart = echarts.init(document.querySelector('.chart-tanh-pai') as HTMLElement);
-  const months = ['7月', '8月', '9月', '10月', '11月', '12月'];
-  const values = [1735.14, 1759.01, 1711.17, 1725.23, 1697.12, 1687.39];
+  const data = [
+    { name: '7月', value: 1735.14 },
+    { name: '8月', value: 1759.01 },
+    { name: '9月', value: 1711.17 },
+    { name: '10月', value: 1725.23 },
+    { name: '11月', value: 1697.12 },
+    { name: '12月', value: 1687.39 },
+  ];
+  const max = Math.max(...data.map(item => item.value));
+  const sum = data.reduce((a, b) => a + b.value, 0);
+
+  const brightColors = [
+    '#00D9FF',
+    '#00FF96',
+    '#FFE16A',
+    '#FF8C6B',
+    '#A78BFA',
+    '#34D399',
+  ];
 
   const option = {
-    grid: { left: 0, right: 20, top: 36, bottom: 0, containLabel: true },
+    backgroundColor: 'transparent',
     tooltip: {
-      show: true, trigger: 'axis',
+      show: true,
+      trigger: 'item',
       backgroundColor: 'rgba(2,10,30,0.92)',
       borderColor: '#0af',
-      textStyle: { color: '#c8e8ff', fontSize: 20 },
+      textStyle: { color: '#c8e8ff', fontSize: 18 },
+      formatter: (p: any) => `${p.name}: ${p.value.toFixed(2)} 万吨 (${((p.value / sum) * 100).toFixed(1)}%)`,
     },
-    legend: {
-      show: true, right: 16, top: 6,
-      icon: 'line',
-      itemWidth: 28, itemHeight: 3,
-      textStyle: { color: fontColor, fontSize: 19 },
-      data: ['碳排放量'],
+    angleAxis: {
+      show: false,
+      clockwise: false,
+      max: max + max / 3,
     },
-    xAxis: [{
+    radiusAxis: {
       type: 'category',
-      boundaryGap: false,
-      axisTick: { show: false },
+      data: data.map(item => `${item.name}:　${((item.value / sum) * 100).toFixed(0)}%`),
+      z: 10,
       axisLine: { show: false },
-      axisLabel: { color: fontColor, fontSize: 21 },
-      splitLine: { show: false },
-      data: months,
-    }],
-    yAxis: [{
-      type: 'value',
-      min: 0,
-      max: 2100,
       axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: fontColor, fontSize: 19 },
-      splitLine: { lineStyle: { color: 'rgba(56,66,103,0.8)', width: 1, type: 'dashed' }, show: true },
-    }],
-    series: [{
-      name: '碳排放量',
-      type: 'line',
-      smooth: true,
-      symbol: 'none',
-      lineStyle: { color: '#1acaf0', width: 3, shadowColor: 'rgba(26,202,240,0.6)', shadowBlur: 8 },
-      itemStyle: { color: '#1acaf0' },
-      areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(26,202,240,0.65)' },
-          { offset: 0.6, color: 'rgba(26,202,240,0.15)' },
-          { offset: 1, color: 'rgba(7,44,90,0.05)' },
-        ]),
+      axisLabel: {
+        interval: 0,
+        color: fontColor,
+        align: 'left',
+        margin: -10,
+        fontSize: 17,
       },
-      data: values,
-    }],
+    },
+    polar: {
+      show: false,
+      center: ['50%', '50%'],
+    },
+    series: [
+      {
+        type: 'bar',
+        data: data.map((item, index) => ({
+          value: item.value,
+          name: item.name,
+          itemStyle: { color: brightColors[index] || brightColors[0] },
+        })),
+        coordinateSystem: 'polar',
+        barWidth: 12,
+        label: { show: false },
+      },
+    ],
   };
   chart.setOption(option);
 }
 
-// ── 碳足迹 3D 柱状图（pictorialBar 椭圆顶底面 + 渐变柱体）──
+// ── 碳足迹：漏斗图样式（数据从大到小排列）────────────
 export function ccerHuanFn() {
   const chart = echarts.init(document.querySelector('.chart-ccer-huan') as HTMLElement);
   const categories = ['电', '热量', '冷量', '水', '天然气', '光伏发电', '绿植碳汇', '太阳能', '地源热泵'];
   const values = [1400, 1500, 800, 1650, 1750, 2400, 1900, 1550, 1300];
+  const dataItems = categories.map((name, i) => ({ name, value: values[i] }))
+    .sort((a, b) => b.value - a.value);
 
-  // 前5项排放源：橙红渐变；后4项清洁/减排：青蓝渐变
-  const getColor = (params: any) => {
-    if (params.dataIndex < 5) {
-      return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-        { offset: 0, color: '#FF6B35' },
-        { offset: 1, color: '#e83030' },
-      ]);
-    }
-    return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-      { offset: 0, color: '#1acaf0' },
-      { offset: 1, color: '#0e9abe' },
-    ]);
-  };
-  const getCapColor = (params: any) => {
-    if (params.dataIndex < 5) {
-      return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-        { offset: 0, color: '#FF9A22' },
-        { offset: 1, color: '#FF6B35' },
-      ]);
-    }
-    return new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-      { offset: 0, color: '#12B9DB' },
-      { offset: 1, color: '#6F8EF2' },
-    ]);
-  };
+  const colors = [
+    'rgba(172, 139, 228',
+    'rgba(34, 105, 224',
+    'rgba(89, 169, 255',
+    'rgba(11, 191, 174',
+    'rgba(112, 198, 145',
+    'rgba(252, 187, 52',
+    'rgba(237, 116, 108',
+    'rgba(26, 202, 240',
+    'rgba(0, 255, 150',
+  ];
 
   chart.setOption({
     title: { text: '单位: Kg', left: 16, top: 6, textStyle: { color: fontColor, fontSize: 17 } },
-    tooltip: { trigger: 'axis', textStyle: { color: '#fff', fontSize: 19 }, backgroundColor: 'rgba(0,30,70,0.85)' },
-    grid: { left: 0, right: 20, top: 38, bottom: 0, containLabel: true },
-    xAxis: {
-      type: 'category',
-      data: categories,
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: fontColor, fontSize: 18, margin: 14 },
-    },
-    yAxis: {
-      type: 'value',
-      min: 0,
-      max: 3000,
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: fontColor, fontSize: 17 },
-      splitLine: { lineStyle: { color: '#384267', type: 'dashed' }, show: true },
-    },
+    tooltip: { show: false },
+    backgroundColor: 'transparent',
     series: [
-      // 底部椭圆面
       {
-        type: 'pictorialBar',
-        symbolSize: [32, 11],
-        symbolOffset: [0, 5],
-        z: 12,
-        itemStyle: { color: getCapColor },
-        data: values.map(() => 1),
-      },
-      // 柱体
-      {
-        type: 'bar',
-        barWidth: 32,
-        itemStyle: { color: getColor, opacity: 0.85 },
-        data: values,
-      },
-      // 顶部椭圆面
-      {
-        type: 'pictorialBar',
-        symbolSize: [32, 11],
-        symbolOffset: [0, -5],
-        symbolPosition: 'end',
-        z: 12,
-        itemStyle: { color: getCapColor },
-        data: values,
+        name: '',
+        type: 'funnel',
+        top: 36,
+        width: '50%',
+        height: '85%',
+        gap: 3,
+        x: '25%',
+        sort: 'none',
+        minSize: '25%',
+        funnelAlign: 'center',
+        label: {
+          show: true,
+          color: fontColor,
+          fontSize: 15,
+          fontWeight: 'bold',
+          lineHeight: 20,
+          formatter: (params: any) => `${params.name} ${params.value}`,
+          position: 'inside',
+        },
+        itemStyle: {
+          color: (params: any) => colors[params.dataIndex] + ', 0.75)',
+          borderWidth: 0,
+        },
+        tooltip: { show: true, formatter: (p: any) => `${p.name}: ${p.value} Kg`, backgroundColor: 'rgba(0,30,70,0.9)', textStyle: { color: '#fff' } },
+        zlevel: 1,
+        data: dataItems,
       },
     ],
   });
@@ -181,8 +169,8 @@ export function gxFdlFn() {
         smooth: true,
         symbol: 'circle',
         symbolSize: 9,
-        lineStyle: { color: '#00FF96', width: 3 },
-        itemStyle: { color: '#00FF96' },
+        lineStyle: { color: '#FBBF24', width: 3, shadowColor: 'rgba(251,191,36,0.6)', shadowBlur: 8 },
+        itemStyle: { color: '#FBBF24' },
         data: [0.4207, 0.4207, 0.4207, 0.4207, 0.4207],
       },
       {
@@ -191,12 +179,12 @@ export function gxFdlFn() {
         smooth: true,
         symbol: 'circle',
         symbolSize: 9,
-        lineStyle: { color: '#1acaf0', width: 3 },
-        itemStyle: { color: '#1acaf0' },
+        lineStyle: { color: '#FF4D6A', width: 3, shadowColor: 'rgba(255,77,106,0.6)', shadowBlur: 8 },
+        itemStyle: { color: '#FF4D6A' },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
-            { offset: 0, color: 'rgba(7,44,90,0.2)' },
-            { offset: 1, color: 'rgba(26,202,240,0.35)' },
+            { offset: 0, color: 'rgba(100,30,40,0.2)' },
+            { offset: 1, color: 'rgba(255,77,106,0.35)' },
           ]),
         },
         data: [0.4207, 0.38, 0.38, 0.38, 0.30],
@@ -213,13 +201,14 @@ export function ccerScFn() {
   const volumes = [25, 18, 10, 28, 26, 20, 35, 40, 60, 100, 235, 288];
   const prices = [107, 105, 100, 92, 88, 85, 82, 80, 78, 72, 65, 58];
 
+  // 碳数据总览：柱形图黄色
   const barBody = new echarts.graphic.LinearGradient(0, 0, 0.5, 0, [
-    { offset: 0, color: '#0e9abe' },
-    { offset: 1, color: '#1acaf0' },
+    { offset: 0, color: '#FBBF24' },
+    { offset: 1, color: '#F59E0B' },
   ]);
   const capColor = new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: '#12B9DB' },
-    { offset: 1, color: '#6F8EF2' },
+    { offset: 0, color: '#FDE68A' },
+    { offset: 1, color: '#F59E0B' },
   ]);
 
   const option = {
@@ -290,7 +279,7 @@ export function ccerScFn() {
         itemStyle: { color: capColor },
         data: volumes,
       },
-      // 圆滑折线
+      // 圆滑折线（亮色）
       {
         name: '均价（元/吨）',
         type: 'line',
@@ -298,8 +287,8 @@ export function ccerScFn() {
         smooth: true,
         symbol: 'circle',
         symbolSize: 7,
-        lineStyle: { color: '#00FF96', width: 3 },
-        itemStyle: { color: '#00FF96' },
+        lineStyle: { color: '#10B981', width: 3, shadowColor: 'rgba(16,185,129,0.6)', shadowBlur: 8 },
+        itemStyle: { color: '#10B981' },
         data: prices,
         z: 20,
       },
@@ -337,7 +326,7 @@ export function tanJpFn() {
       axisTick: { show: false },
     }],
     series: [
-      { // 底部椭圆片
+      { // 底部椭圆片（渐变色）
         name: '',
         type: 'pictorialBar',
         symbolSize: [12, 26],
@@ -347,8 +336,9 @@ export function tanJpFn() {
         itemStyle: {
           color: function () {
             return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-              { offset: 0, color: '#12B9DB' },
-              { offset: 1, color: '#6F8EF2' },
+              { offset: 0, color: '#00D9FF' },
+              { offset: 0.5, color: '#00FF96' },
+              { offset: 1, color: '#10B981' },
             ]);
           },
         },
@@ -361,11 +351,13 @@ export function tanJpFn() {
         itemStyle: {
           color: function () {
             return new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-              { offset: 0, color: '#1acaf0' },
-              { offset: 1, color: '#0e9abe' },
+              { offset: 0, color: '#00D9FF' },
+              { offset: 0.4, color: '#00FF96' },
+              { offset: 0.8, color: '#10B981' },
+              { offset: 1, color: '#059669' },
             ]);
           },
-          opacity: 0.85,
+          opacity: 0.92,
         },
         label: {
           show: true,
@@ -376,7 +368,7 @@ export function tanJpFn() {
         },
         data: values,
       },
-      { // 顶部椭圆片
+      { // 顶部椭圆片（渐变色）
         name: '',
         type: 'pictorialBar',
         symbolSize: [12, 26],
@@ -386,8 +378,9 @@ export function tanJpFn() {
         itemStyle: {
           color: function () {
             return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-              { offset: 0, color: '#12B9DB' },
-              { offset: 1, color: '#6F8EF2' },
+              { offset: 0, color: '#00D9FF' },
+              { offset: 0.5, color: '#00FF96' },
+              { offset: 1, color: '#10B981' },
             ]);
           },
         },

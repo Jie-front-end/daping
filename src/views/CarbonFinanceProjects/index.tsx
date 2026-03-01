@@ -8,75 +8,75 @@ const img = (name: string) =>
 const PROJECTS = [
   {
     image: 'image1.png',
-    name: '甘肃河西走廊百万千瓦光伏基地',
+    name: '南宁市百万千瓦光伏基地',
     type: '光伏融资',
-    location: '甘肃省张掖市',
+    location: '广西南宁市',
     scale: '100万千瓦',
     amount: '42亿元',
     reduction: '120万吨/年',
     status: '建设中',
     statusLevel: 'blue',
-    desc: '依托河西走廊丰富光照资源，构建大型集中式光伏电站，配套开发CCER项目，实现光伏发电与碳金融协同增值。',
+    desc: '依托南宁丰富光照资源，构建大型集中式光伏电站，配套开发CCER项目，实现光伏发电与碳金融协同增值。',
   },
   {
     image: 'image5.png',
-    name: '宁夏腾格里沙漠光伏碳汇综合项目',
+    name: '柳州市光伏碳汇综合项目',
     type: 'CCER开发',
-    location: '宁夏中卫市',
+    location: '广西柳州市',
     scale: '60万千瓦',
     amount: '25亿元',
     reduction: '75万吨/年',
     status: '运营中',
     statusLevel: 'green',
-    desc: '结合沙漠治理与光伏开发，通过CCER机制将减排量转化为碳信用，探索光伏+生态修复的复合型碳金融模式。',
+    desc: '结合柳州市工业园区低碳改造，通过CCER机制将减排量转化为碳信用，探索光伏+工业绿色转型的碳金融模式。',
   },
   {
     image: 'image6.png',
-    name: '青海共和光伏产业园绿色ABS',
+    name: '北海市光伏产业园绿色ABS',
     type: '绿色ABS',
-    location: '青海省海南州',
+    location: '广西北海市',
     scale: '80万千瓦',
     amount: '18亿元',
     reduction: '95万吨/年',
     status: '运营中',
     statusLevel: 'green',
-    desc: '将光伏电站未来收益权打包为绿色ABS产品，募集社会资本参与清洁能源建设，创新绿色金融资产证券化路径。',
+    desc: '将北海市光伏电站未来收益权打包为绿色ABS产品，募集社会资本参与清洁能源建设，创新绿色金融资产证券化路径。',
   },
   {
     image: 'image2.png',
-    name: '新疆吐哈盆地光伏碳中和债',
+    name: '桂林市光伏碳中和债项目',
     type: '碳中和债',
-    location: '新疆维吾尔自治区',
+    location: '广西桂林市',
     scale: '150万千瓦',
     amount: '60亿元',
     reduction: '180万吨/年',
     status: '募集中',
     statusLevel: 'orange',
-    desc: '面向大型光伏项目发行碳中和专项债券，募集资金全部用于低碳项目建设，享受绿色债券政策利率优惠。',
+    desc: '面向桂林市大型光伏项目发行碳中和专项债券，募集资金全部用于低碳项目建设，享受绿色债券政策利率优惠。',
   },
   {
     image: 'image7.png',
-    name: '内蒙古鄂尔多斯光储一体化项目',
+    name: '百色市光储一体化项目',
     type: '光伏融资',
-    location: '内蒙古鄂尔多斯',
+    location: '广西百色市',
     scale: '200万千瓦',
     amount: '85亿元',
     reduction: '240万吨/年',
     status: '建设中',
     statusLevel: 'blue',
-    desc: '融合光伏与储能系统，通过碳配额质押与绿色信贷组合融资，打造西北地区规模最大的光储协同碳金融示范基地。',
+    desc: '融合光伏与储能系统，通过碳配额质押与绿色信贷组合融资，打造百色地区规模最大的光储协同碳金融示范基地。',
   },
   {
     image: 'image8.png',
-    name: '山东沿海渔光互补碳金融项目',
+    name: '钦州市渔光互补碳金融项目',
     type: 'CCER开发',
-    location: '山东省威海市',
+    location: '广西钦州市',
     scale: '30万千瓦',
     amount: '12亿元',
     reduction: '35万吨/年',
     status: '运营中',
     statusLevel: 'green',
-    desc: '在海岸渔业养殖区域布设光伏板，实现渔业与发电双重收益，并通过CCER机制实现碳信用额外变现，探索海洋碳汇路径。',
+    desc: '在钦州沿海渔业养殖区域布设光伏板，实现渔业与发电双重收益，并通过CCER机制实现碳信用额外变现，探索海洋碳汇路径。',
   },
 ];
 
@@ -107,11 +107,11 @@ export default defineComponent(() => () => (
       <div class="proj-wrap stats-row">
         <div class="stat-item"><span class="sn">6</span><span class="sl">入库示范项目</span></div>
         <div class="stat-div" />
-        <div class="stat-item"><span class="sn">242<em>亿元</em></span><span class="sl">融资规模合计</span></div>
+        <div class="stat-item"><span class="sn">14.87<em>亿元</em></span><span class="sl">融资规模合计</span></div>
         <div class="stat-div" />
         <div class="stat-item"><span class="sn">620<em>万千瓦</em></span><span class="sl">装机容量合计</span></div>
         <div class="stat-div" />
-        <div class="stat-item"><span class="sn">745<em>万吨</em></span><span class="sl">年减碳量合计</span></div>
+        <div class="stat-item"><span class="sn">45<em>万吨</em></span><span class="sl">年减碳量合计</span></div>
       </div>
     </section>
 

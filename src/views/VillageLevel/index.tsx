@@ -123,6 +123,7 @@ export default defineComponent(() => {
         {/* 中间：地图 + CCER */}
         <div class="cb-center">
           <div class="cb-map-wrap">
+            <div class="cb-map-title">光伏碳电全景看板</div>
             <Map />
           </div>
           <Card title="CCER 市场行情（2025年度）" class="cb-card-ccer">

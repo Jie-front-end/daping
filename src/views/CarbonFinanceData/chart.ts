@@ -214,11 +214,12 @@ export function ccerMarketFn() {
   const volumes = [25, 18, 10, 28, 26, 20, 35, 40, 60, 100, 235, 288];
   const prices = [107, 105, 100, 92, 88, 85, 82, 80, 78, 72, 65, 58];
 
+  // 碳金融：柱形图绿色
   const barBody = new echarts.graphic.LinearGradient(0, 0, 0.5, 0, [
-    { offset: 0, color: '#0e9abe' }, { offset: 1, color: '#1acaf0' },
+    { offset: 0, color: '#34D399' }, { offset: 1, color: '#10B981' },
   ]);
   const capColor = new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-    { offset: 0, color: '#12B9DB' }, { offset: 1, color: '#6F8EF2' },
+    { offset: 0, color: '#6EE7B7' }, { offset: 1, color: '#10B981' },
   ]);
 
   chart.setOption({
@@ -256,7 +257,7 @@ export function ccerMarketFn() {
       { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [28, 9], symbolOffset: [0, 4], z: 12, itemStyle: { color: capColor }, data: volumes.map(() => 1) },
       { name: '成交量（万吨）', type: 'bar', yAxisIndex: 0, barWidth: 28, itemStyle: { color: barBody, opacity: 0.85 }, data: volumes },
       { type: 'pictorialBar', yAxisIndex: 0, symbolSize: [28, 9], symbolOffset: [0, -4], symbolPosition: 'end', z: 12, itemStyle: { color: capColor }, data: volumes },
-      { name: '均价（元/吨）', type: 'line', yAxisIndex: 1, smooth: true, symbol: 'circle', symbolSize: 7, lineStyle: { color: '#00FF96', width: 3 }, itemStyle: { color: '#00FF96' }, data: prices, z: 20 },
+      { name: '均价（元/吨）', type: 'line', yAxisIndex: 1, smooth: true, symbol: 'circle', symbolSize: 7, lineStyle: { color: '#FBBF24', width: 3, shadowColor: 'rgba(251,191,36,0.6)', shadowBlur: 8 }, itemStyle: { color: '#FBBF24' }, data: prices, z: 20 },
     ],
   });
 }

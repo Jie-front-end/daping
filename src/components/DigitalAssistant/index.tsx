@@ -7,8 +7,8 @@ import './style.less';
 const QA_LIST: { keys: string[]; answer: string; display: string }[] = [
   {
     keys: ['绿色信贷', '光伏贷款', '信贷', '贷款申请', '怎么申请'],
-    answer: '您好！申请光伏绿色信贷需要准备项目备案文件、环评批复和企业财务报表，我行执行LPR减15个基点的优惠利率，最高可贷项目总投资的80%。如需详细了解，请联系我行绿色金融部。',
-    display: '申请光伏绿色信贷需准备项目备案、环评批复和财务报表。\n我行执行 LPR-15BP 优惠利率，最高可贷总投资的 80%。\n欢迎联系我行绿色金融部！',
+    answer: '您好！申请光伏绿色信贷需要准备项目备案文件、环评批复和企业财务报表，执行LPR减15个基点的优惠利率，最高可贷项目总投资的80%。如需详细了解，请联系绿色金融部。',
+    display: '申请光伏绿色信贷需准备项目备案、环评批复和财务报表。\n执行 LPR-15BP 优惠利率，最高可贷总投资的 80%。\n欢迎联系绿色金融部！',
   },
   {
     keys: ['碳配额', '质押', '质押融资', '碳资产'],
@@ -32,7 +32,7 @@ const QA_LIST: { keys: string[]; answer: string; display: string }[] = [
   },
   {
     keys: ['风险', '合规', '管理', '碳管理'],
-    answer: '您好！企业碳资产管理建议分四步走：第一，开展年度碳盘查摸清底数；第二，推进光伏自发自用等低成本减排；第三，将富余配额通过我行产品盘活；第四，提前了解履约规则规避缺口风险。我行可提供一站式服务。',
+    answer: '您好！企业碳资产管理建议分四步走：第一，开展年度碳盘查摸清底数；第二，推进光伏自发自用等低成本减排；第三，将富余配额通过产品盘活；第四，提前了解履约规则规避缺口风险。可提供一站式服务。',
     display: '企业碳资产管理四步法：\n① 年度碳盘查，摸清底数\n② 光伏自用，低成本减排\n③ 富余配额质押，盘活资金\n④ 提前规划，规避履约缺口',
   },
   {
@@ -48,29 +48,30 @@ const ANTIFRAUD_KEYS = ['融资', '贷款', '申请', '质押'];
 const FALLBACK_ANSWER = '您好！您的问题暂不在我的服务范围内。我目前专注于碳金融、绿色信贷和光伏产业金融服务，请尝试询问相关问题，或联系客服获得帮助。';
 const FALLBACK_DISPLAY = '该问题暂不在服务范围内 😅\n\n可以问我：\n• 光伏绿色信贷申请\n• 碳配额质押融资\n• CCER 减排量核算\n• 碳市场行情';
 
-// 语音合成工具（卡通音色：高音调 + 优先选女声/儿童声）
-function speak(text: string) {
-  if (!window.speechSynthesis) return;
+// 语音合成工具（自然成人音色 + 播报结束回调）
+function speak(text: string, onEnd?: () => void): () => void {
+  if (!window.speechSynthesis) return () => {};
   window.speechSynthesis.cancel();
 
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'zh-CN';
-  utter.rate = 1.1;   // 语速略快，活泼感
-  utter.pitch = 1.8;   // 高音调，卡通感（0~2，默认1）
+  utter.rate = 0.98;  // 略慢于默认，更自然
+  utter.pitch = 1.0;
+  utter.volume = 1;
 
-  // 优先选 Microsoft Xiaoxiao（微软小晓，童声女声）
-  // 其次选任意中文女声
   const voices = window.speechSynthesis.getVoices();
   const preferred = voices.find(v =>
-    /xiaoxiao|xiaoyi|xiaomo|huihui/i.test(v.name)
+    /yunxia|yunxi|xiaoxuan|xiaohan|yunyang|xiaorui|xiaoyan/i.test(v.name) && v.lang.startsWith('zh')
   ) || voices.find(v =>
-    v.lang.startsWith('zh') && /female|woman|girl|yunxi/i.test(v.name)
-  ) || voices.find(v =>
-    v.lang.startsWith('zh')
-  );
+    v.lang.startsWith('zh') && !/xiaoxiao|xiaoyi|xiaomo|xiaoshuang/i.test(v.name)
+  ) || voices.find(v => v.lang.startsWith('zh'));
   if (preferred) utter.voice = preferred;
 
+  utter.onend = () => { onEnd?.(); };
+  utter.onerror = () => { onEnd?.(); };
+
   window.speechSynthesis.speak(utter);
+  return () => window.speechSynthesis?.cancel();
 }
 
 // 匹配问答
@@ -114,18 +115,23 @@ export default defineComponent({
       }
     });
 
-    // 初始化语音识别
+    // 初始化语音识别（开启 interimResults 实时显示识别中文字）
     onMounted(() => {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
       if (!SpeechRecognition) return;
       const rec = new SpeechRecognition();
       rec.lang = 'zh-CN';
-      rec.interimResults = false;
+      rec.interimResults = true;   // 实时返回中间结果，减少等待感
+      rec.continuous = false;
       rec.maxAlternatives = 1;
       rec.onresult = (e: any) => {
-        const text = e.results[0][0].transcript;
-        transcript.value = text;
-        processInput(text);
+        let fullText = '';
+        for (let i = 0; i < e.results.length; i++) {
+          fullText += e.results[i][0].transcript;
+        }
+        transcript.value = fullText;
+        const lastResult = e.results[e.results.length - 1];
+        if (lastResult?.isFinal) processInput(fullText.trim());
       };
       rec.onend = () => { listening.value = false; };
       rec.onerror = () => { listening.value = false; };
@@ -139,6 +145,7 @@ export default defineComponent({
 
     // 处理用户输入（语音或点击推荐问题）
     function processInput(text: string) {
+      if (!text.trim()) return;
       const result = matchQA(text);
       reply.value = result.display;
       antifraud.value = result.antifraud
@@ -147,11 +154,12 @@ export default defineComponent({
       open.value = true;
       speaking.value = true;
       shaking.value = true;
-      setTimeout(() => { shaking.value = false; }, 600);
-      speak(result.answer);
-      // 播报完毕后恢复状态（估算时长）
-      const duration = result.answer.length * 160 + 500;
-      setTimeout(() => { speaking.value = false; }, duration);
+      setTimeout(() => { shaking.value = false; }, 500);
+      speak(result.answer, () => { speaking.value = false; });
+    }
+    function stopPlayback() {
+      window.speechSynthesis?.cancel();
+      speaking.value = false;
     }
 
     // 开始/停止语音监听
@@ -164,6 +172,7 @@ export default defineComponent({
         recognition.value.stop();
         listening.value = false;
       } else {
+        stopPlayback();  // 开始说话前先停止播报，避免声音干扰
         transcript.value = '';
         reply.value = '';
         antifraud.value = '';
@@ -186,11 +195,16 @@ export default defineComponent({
         {open.value && (
           <div class="da-bubble">
             {/* 关闭按钮 */}
-            <button class="da-close" onClick={() => { open.value = false; window.speechSynthesis?.cancel(); }}>✕</button>
+            <button class="da-close" onClick={() => { open.value = false; stopPlayback(); }}>✕</button>
 
-            {/* AI 回复 */}
+            {/* AI 回复 + 停止播放 */}
             <div class="da-reply">
-              {speaking.value && <span class="da-typing">●●●</span>}
+              {speaking.value && (
+                <span class="da-speak-actions">
+                  <span class="da-typing">●●●</span>
+                  <button class="da-stop-btn" onClick={stopPlayback} title="停止播报">停止</button>
+                </span>
+              )}
               {reply.value.split('\n').map((line, i, arr) => (
                 <span key={i}>{line}{i < arr.length - 1 ? <br /> : null}</span>
               ))}
@@ -240,7 +254,7 @@ export default defineComponent({
 
           {/* 状态文字 */}
           <div class="da-status">
-            {listening.value ? '正在聆听...' : speaking.value ? 'AI 回复中...' : '点我咨询'}
+            {listening.value ? (transcript.value ? '识别中...' : '正在聆听...') : speaking.value ? '播报中' : '点我咨询'}
           </div>
         </div>
       </div>

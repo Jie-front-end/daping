@@ -169,6 +169,7 @@ export default defineComponent(() => {
         {/* ── 中间 ── */}
         <div class="cf-center">
           <div class="cf-solar-wrap">
+            <div class="cf-map-title">智慧碳金融全景看板</div>
             <CenterMap />
           </div>
           <Card title="CCER 市场行情（2025年度）" class="cf-card-ccer">

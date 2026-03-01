@@ -43,7 +43,7 @@ export default defineComponent(() => {
                 <line x1="21.5" y1="10.5" x2="26" y2="8" stroke="#10b981" stroke-width="1.5"/>
               </svg>
             </span>
-            <span class="nav-brand-name">智慧光伏金融服务一体化平台</span>
+            <span class="nav-brand-name">智慧碳金融服务一体化系统</span>
           </div>
 
           {/* 桌面端导航 */}

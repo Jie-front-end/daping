@@ -71,11 +71,11 @@ export default defineComponent({
         value: isPower ? c.power : c.carbon,
       }));
 
-      // 每座城市的立柱高度（按比例映射为经纬度偏移量）
+      // 每座城市的立柱高度（地图变大后缩短柱高，避免超出地图区）
       const toolTipData = currentData.map(item => ({
         name: item.name,
         value: item.value,
-        height: (item.value / maxVal) * 1.8 + 0.2,
+        height: (item.value / maxVal) * 1.2 + 0.15,
       }));
 
       function lineData() {

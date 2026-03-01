@@ -15,10 +15,10 @@ const homeBg = (name: string) =>
   new URL(`../../assets/home/${name}`, import.meta.url).href;
 
 const STATS = [
-  { num: '2,850', unit: '家+', label: '平台服务企业' },
-  { num: '158.6', unit: '亿元', label: '碳金融产品规模' },
-  { num: '230', unit: '万吨', label: '年减碳贡献' },
-  { num: '46', unit: '个', label: '碳金融示范项目' },
+  { num: '262', unit: '家+', label: '平台服务企业' },
+  { num: '9.65', unit: '亿元', label: '碳金融产品规模' },
+  { num: '120', unit: '万吨', label: '年减碳贡献' },
+  { num: '15', unit: '个', label: '碳金融示范项目' },
 ];
 
 const SERVICES = [
@@ -99,7 +99,7 @@ export default defineComponent(() => {
         <div class="banner-overlay">
           <div class="hp-wrap">
             <div class="banner-label">SMART PHOTOVOLTAIC FINANCE PLATFORM</div>
-            <h1>智慧光伏金融服务一体化平台</h1>
+            <h1>智慧碳金融服务一体化系统</h1>
             <p>整合碳金融、绿色信贷、风险管理与智能交互于一体<br />为光伏产业提供覆盖全生命周期的专业金融服务</p>
             <div class="banner-btns">
               <button class="btn-solid" onClick={() => router.push({ name: 'CarbonFinanceProducts' })}>
