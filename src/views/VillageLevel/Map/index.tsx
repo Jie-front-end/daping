@@ -134,7 +134,7 @@ export default defineComponent({
             map: MAP_NAME,
             layoutCenter: ['50%', '50%'],
             layoutSize: '180%',
-            zoom: 0.65,
+            zoom: 0.715,
             aspectScale: 1,
             roam: false,
             label: { show: true, color: '#d4eeff', fontSize: 18, fontFamily: 'Microsoft YaHei' },
@@ -159,7 +159,7 @@ export default defineComponent({
           } as any,
           // ── 第一阴影层 ─────────────────────────────────────
           {
-            map: MAP_NAME, zlevel: -1, aspectScale: 1, zoom: 0.65,
+            map: MAP_NAME, zlevel: -1, aspectScale: 1, zoom: 0.715,
             layoutCenter: ['50%', '51%'], layoutSize: '180%', roam: false, silent: true,
             itemStyle: {
               borderWidth: 1, borderColor: theme.geo1Border,
@@ -169,7 +169,7 @@ export default defineComponent({
           } as any,
           // ── 第二阴影层 ─────────────────────────────────────
           {
-            map: MAP_NAME, zlevel: -2, aspectScale: 1, zoom: 0.65,
+            map: MAP_NAME, zlevel: -2, aspectScale: 1, zoom: 0.715,
             layoutCenter: ['50%', '52%'], layoutSize: '180%', roam: false, silent: true,
             itemStyle: {
               borderWidth: 1, borderColor: theme.geo2Border,
@@ -179,7 +179,7 @@ export default defineComponent({
           } as any,
           // ── 第三阴影层 ─────────────────────────────────────
           {
-            map: MAP_NAME, zlevel: -3, aspectScale: 1, zoom: 0.65,
+            map: MAP_NAME, zlevel: -3, aspectScale: 1, zoom: 0.715,
             layoutCenter: ['50%', '53%'], layoutSize: '180%', roam: false, silent: true,
             itemStyle: {
               borderWidth: 1, borderColor: theme.geo3Border,
@@ -189,7 +189,7 @@ export default defineComponent({
           } as any,
           // ── 底层厚度层 ─────────────────────────────────────
           {
-            map: MAP_NAME, zlevel: -4, aspectScale: 1, zoom: 0.65,
+            map: MAP_NAME, zlevel: -4, aspectScale: 1, zoom: 0.715,
             layoutCenter: ['50%', '54%'], layoutSize: '180%', roam: false, silent: true,
             itemStyle: {
               borderWidth: 5, borderColor: theme.geo4Border,

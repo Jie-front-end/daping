@@ -55,6 +55,11 @@ const router = createRouter({
       name: "CarbonFinanceData",
       component: () => import("@/views/CarbonFinanceData"),
     },
+    {
+      path: "/VideoMonitor",
+      name: "VideoMonitor",
+      component: () => import("@/views/VideoMonitor"),
+    },
     // 兜底：未匹配路由全部重定向首页
     {
       path: "/:pathMatch(.*)*",
