@@ -24,24 +24,17 @@
 .vm-top-title {
   flex-shrink: 0;
   text-align: center;
-  font-size: 32px;
+  font-size: 68px;
   font-weight: 800;
+  font-family: biaoti;
   color: #fff;
-  letter-spacing: 12px;
-  padding: 10px 0 8px;
-  text-shadow: 0 0 20px rgba(255,255,255,0.85), 0 0 40px rgba(26,202,240,0.5);
-  background: linear-gradient(
-    105deg,
-    rgba(25,55,95,0.92) 0%,
-    rgba(18,95,120,0.88) 40%,
-    rgba(10,115,105,0.90) 100%
-  );
-  border: 1px solid rgba(20,180,200,0.35);
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0,120,140,0.2), inset 0 1px 0 rgba(255,255,255,0.12);
+  letter-spacing: 16px;
+  padding: 8px 0 6px;
+  text-shadow: none;
+  background: transparent;
 }
 
-// ── 关键指标概览区 ────────────────────────────────────────
+// ── 关键指标概览区（放大10%） ─────────────────────────────
 .vm-card-top {
   flex-shrink: 0;
 }
@@ -49,8 +42,8 @@
 .vm-top-metrics {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
-  padding: 10px 16px 16px;
+  gap: 20px;
+  padding: 18px 18px 28px;
 }
 
 .vm-top-metric {
@@ -58,10 +51,10 @@
   background: linear-gradient(145deg, rgba(0,50,120,0.55), rgba(0,22,65,0.75));
   border: 1px solid rgba(0,140,255,0.35);
   border-radius: 10px;
-  padding: 20px 22px;
+  padding: 34px 24px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   box-shadow:
     0 0 18px rgba(0,100,255,0.12),
     inset 0 0 20px rgba(0,80,200,0.06);
@@ -80,35 +73,35 @@
 }
 
 .vm-top-metric-icon {
-  font-size: 42px;
+  font-size: 46px;
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(0,80,180,0.2);
   border: 1px solid rgba(0,140,255,0.3);
-  border-radius: 12px;
+  border-radius: 14px;
   filter: saturate(1.2);
 }
 
 .vm-top-metric-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
 .vm-top-metric-label {
-  font-size: 26px;
+  font-size: 28px;
   color: #8ec8e8;
   white-space: nowrap;
   letter-spacing: 1px;
 }
 
 .vm-top-metric-val {
-  font-size: 52px;
+  font-size: 56px;
   font-family: neirong;
   color: #1acaf0;
   line-height: 1;
@@ -116,7 +109,7 @@
 }
 
 .vm-top-metric-unit {
-  font-size: 24px;
+  font-size: 26px;
   margin-left: 5px;
   color: rgba(180,220,255,0.75);
 }
@@ -130,9 +123,9 @@
   gap: 14px;
 }
 
-// ── 左列 ─────────────────────────────────────────────────
+// ── 左列（放大10%宽度） ──────────────────────────────────
 .vm-left {
-  width: 680px;
+  width: 748px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -165,13 +158,13 @@
   }
 }
 
-// 气象 2×2 网格（带图标点缀 + 字体放大）
+// 气象 2×2 网格（放大10%字体）
 .vm-weather-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   gap: 14px;
-  padding: 12px 16px 16px;
+  padding: 12px 18px 16px;
   height: 100%;
   box-sizing: border-box;
 }
@@ -180,24 +173,24 @@
   background: linear-gradient(145deg, rgba(0,50,120,0.5), rgba(0,22,65,0.7));
   border: 1px solid rgba(0,120,255,0.28);
   border-radius: 10px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   box-shadow: 0 0 12px rgba(0,100,255,0.08);
 }
 
 .vm-weather-icon {
-  font-size: 40px;
+  font-size: 44px;
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(0,60,140,0.25);
   border: 1px solid rgba(0,140,255,0.25);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .vm-weather-text {
@@ -208,12 +201,12 @@
 }
 
 .vm-weather-label {
-  font-size: 24px;
+  font-size: 26px;
   color: #8ec8e8;
 }
 
 .vm-weather-val {
-  font-size: 48px;
+  font-size: 52px;
   font-family: neirong;
   color: #1acaf0;
   line-height: 1;
@@ -221,7 +214,7 @@
 }
 
 .vm-weather-unit {
-  font-size: 22px;
+  font-size: 24px;
   margin-left: 4px;
   opacity: 0.8;
 }
@@ -232,7 +225,7 @@
   width: 100%;
 }
 
-// ── 中列 ─────────────────────────────────────────────────
+// ── 中列（视频缩小20%） ─────────────────────────────────
 .vm-center {
   flex: 1;
   min-width: 0;
@@ -242,7 +235,7 @@
 }
 
 .vm-video-section {
-  flex: 1.5;
+  flex: 1.2;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -264,7 +257,7 @@
 }
 
 .vm-video-title {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 800;
   color: #fff;
   letter-spacing: 10px;
@@ -272,7 +265,7 @@
 }
 
 .vm-video-tag {
-  font-size: 24px;
+  font-size: 26px;
   color: #1acaf0;
   letter-spacing: 3px;
   text-shadow: 0 0 10px rgba(26,202,240,0.6);
@@ -313,7 +306,7 @@
   background: rgba(26,202,240,0.25);
   border: 1px solid rgba(26,202,240,0.6);
   color: #1acaf0;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   padding: 3px 12px;
   border-radius: 4px;
@@ -334,9 +327,9 @@
   }
 }
 
-// ── 右列 ─────────────────────────────────────────────────
+// ── 右列（放大10%宽度） ──────────────────────────────────
 .vm-right {
-  width: 680px;
+  width: 748px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -357,7 +350,7 @@
 }
 
 .vm-device-section {
-  padding: 14px 22px 16px;
+  padding: 14px 24px 28px;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -365,7 +358,7 @@
 }
 
 .vm-device-title {
-  font-size: 24px;
+  font-size: 26px;
   color: #1acaf0;
   letter-spacing: 2px;
   text-shadow: 0 0 8px rgba(26,202,240,0.4);
@@ -397,20 +390,20 @@
 }
 
 .vm-inv-val {
-  font-size: 48px;
+  font-size: 52px;
   font-family: neirong;
   line-height: 1;
   filter: drop-shadow(0 0 8px currentColor);
 }
 
 .vm-inv-unit {
-  font-size: 18px;
+  font-size: 20px;
   opacity: 0.8;
   margin-left: 3px;
 }
 
 .vm-inv-label {
-  font-size: 20px;
+  font-size: 22px;
   color: #7fb8d8;
 }
 
@@ -429,34 +422,34 @@
 }
 
 .vm-de-label {
-  font-size: 20px;
+  font-size: 22px;
   color: #7fb8d8;
   white-space: nowrap;
   flex-shrink: 0;
-  width: 130px;
+  width: 140px;
 }
 
 .vm-de-bar-bg {
   flex: 1;
-  height: 12px;
+  height: 14px;
   background: rgba(0,40,100,0.45);
-  border-radius: 6px;
+  border-radius: 7px;
   border: 1px solid rgba(0,100,200,0.2);
   overflow: hidden;
 }
 
 .vm-de-bar {
   height: 100%;
-  border-radius: 6px;
+  border-radius: 7px;
   box-shadow: 0 0 10px currentColor;
   transition: width 0.6s ease;
 }
 
 .vm-de-val {
-  font-size: 24px;
+  font-size: 26px;
   font-family: neirong;
   flex-shrink: 0;
-  width: 70px;
+  width: 76px;
   text-align: right;
   filter: drop-shadow(0 0 6px currentColor);
 }
@@ -507,14 +500,14 @@
 
 .vm-alarm-time {
   flex-shrink: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-family: neirong;
   color: rgba(150,200,240,0.7);
-  width: 64px;
+  width: 68px;
 }
 
 .vm-alarm-msg {
-  font-size: 21px;
+  font-size: 23px;
   color: #c0dcf0;
   line-height: 1.5;
 }

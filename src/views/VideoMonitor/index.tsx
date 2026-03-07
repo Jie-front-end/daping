@@ -68,7 +68,7 @@ export default defineComponent(() => {
   });
 
   return () => (
-    <Skeleton title="小伏综合能源数智风控大屏" mapType="bg2">
+    <Skeleton title="广西AF光伏能源数智风控大屏" mapType="bg2" hideTopBar>
       <button class="vm-fullscreen-btn" onClick={toggleFullscreen} title={isFullscreen.value ? '退出全屏' : '全屏展示'}>
         {isFullscreen.value ? '⊠' : '⛶'}
       </button>
@@ -76,7 +76,7 @@ export default defineComponent(() => {
       <div class="vm-board">
 
         {/* ── 顶部：小标题 + 关键指标概览区 ── */}
-        <div class="vm-top-title">小伏综合能源数智风控大屏</div>
+        <div class="vm-top-title">广西AF光伏能源数智风控大屏</div>
         <Card title="关键指标概览区" class="vm-card-top">
           <div class="vm-top-metrics">
             {KEY_METRICS.map((m, i) => (

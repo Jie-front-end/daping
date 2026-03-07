@@ -9,7 +9,8 @@ import './style.less';
 interface Props{
   mapType?: MapType | string,
   title?: string,
-  locate?: string
+  locate?: string,
+  hideTopBar?: boolean
 };
 
 export default defineComponent({
@@ -25,6 +26,10 @@ export default defineComponent({
     locate: {
       type: String,
       default: ''
+    },
+    hideTopBar: {
+      type: Boolean,
+      default: false
     }
   },
   slots: {
@@ -71,8 +76,8 @@ export default defineComponent({
               }}
             ></div>
             <canvas id="canvasDian" />
-            <TopBar title={title} locate={locate} isBack={mapType === 'VIG'} />
-            <div class="content">
+            {!props.hideTopBar && <TopBar title={title} locate={locate} isBack={mapType === 'VIG'} />}
+            <div class={['content', props.hideTopBar && 'content-full']}>
               {slots?.default?.()}
             </div>
             {/* <div class="bottom-under-img"></div> */}

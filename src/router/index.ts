@@ -56,7 +56,7 @@ const router = createRouter({
       component: () => import("@/views/CarbonFinanceData"),
     },
     {
-      path: "/VideoMonitor",
+      path: "/VM",
       name: "VideoMonitor",
       component: () => import("@/views/VideoMonitor"),
     },

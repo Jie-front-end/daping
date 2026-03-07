@@ -3,41 +3,41 @@ import keaiImg from '@/assets/image/keai.jpg';
 import './style.less';
 
 // ─── 预设问答库 ────────────────────────────────────────────
-// 每条包含：触发关键词数组 / 语音播报文本 / 对话框显示文本
+// answer 文本用口语化表述，加入语气词和自然停顿（逗号/句号控制节奏）
 const QA_LIST: { keys: string[]; answer: string; display: string }[] = [
   {
     keys: ['绿色信贷', '光伏贷款', '信贷', '贷款申请', '怎么申请'],
-    answer: '您好！申请光伏绿色信贷需要准备项目备案文件、环评批复和企业财务报表，执行LPR减15个基点的优惠利率，最高可贷项目总投资的80%。如需详细了解，请联系绿色金融部。',
+    answer: '好的，关于光伏绿色信贷呢，您需要准备三样东西：项目备案文件、环评批复，还有企业的财务报表。利率方面，目前是按 LPR 减15个基点来执行的，算是比较优惠了。贷款额度的话，最高能到项目总投资的80%。您要是想进一步了解，可以直接联系我们的绿色金融部哦。',
     display: '申请光伏绿色信贷需准备项目备案、环评批复和财务报表。\n执行 LPR-15BP 优惠利率，最高可贷总投资的 80%。\n欢迎联系绿色金融部！',
   },
   {
     keys: ['碳配额', '质押', '质押融资', '碳资产'],
-    answer: '您好！碳配额质押融资需要先在全国碳市场注册登记系统开户，由第三方评估配额价值后办理质押登记，资金T加1日到账。当前利率约为LPR加20个基点，单笔最高授信5000万元。',
+    answer: '嗯，碳配额质押融资的流程是这样的：首先，您需要在全国碳市场的注册登记系统开个户；然后呢，由第三方机构来评估一下您配额的价值；评估完之后办理质押登记，资金 T加1日就能到账了。利率大概是 LPR 加20个基点，单笔最高可以授信到5000万，还是挺可观的。',
     display: '碳配额质押融资流程：\n① 全国碳市场开户\n② 第三方评估配额价值\n③ 质押登记，T+1 放款\n利率 LPR+20BP，最高 5000 万元。',
   },
   {
     keys: ['CCER', '减排量', '核证', '自愿减排'],
-    answer: '您好！CCER即中国核证自愿减排量，光伏电站年减排量按照发电量乘以电网排放因子计算。以10兆瓦电站为例，年减排约8442吨二氧化碳当量，当前市场价格约70元每吨。',
+    answer: '好，我来给您解释一下。CCER 就是中国核证自愿减排量，光伏电站的年减排量呢，是按发电量乘以电网排放因子来算的。举个例子吧，一个10兆瓦的光伏电站，一年大概能减排8442吨二氧化碳当量。目前市场上的价格嘛，大约在70块钱一吨左右。',
     display: 'CCER 减排量 = 发电量 × 电网排放因子\n10MW 光伏电站年减排约 8442 吨 CO₂e\n当前市价约 70.76 元/吨',
   },
   {
     keys: ['碳市场', '行情', '价格', '配额价'],
-    answer: '您好！当前全国碳市场配额最新成交价约105元每吨，较年初上涨28%。CCER挂牌价约70元每吨，年度成交额超292亿元。建议关注全国碳市场官方平台获取实时行情。',
+    answer: '您关心的碳市场行情，我来跟您说说最新的情况。全国碳市场配额的最新成交价大概在105块钱一吨，跟年初比的话，涨了有28%。CCER 的挂牌价大约在70块钱一吨，整个年度成交额已经超过292亿了，市场还是蛮活跃的。',
     display: '📊 最新碳市场行情：\n• 碳配额（CEA）：约 105 元/吨，↑28%\n• CCER：约 70.76 元/吨\n• 年成交额：超 292 亿元',
   },
   {
     keys: ['碳中和', '债券', '绿色债券'],
-    answer: '您好！碳中和债券要求募集资金100%用于绿色项目，需取得第三方绿色认证，发行主体需AA级以上评级。发行利率普遍低于同期限普通债券10到30个基点，对优质光伏企业融资优势明显。',
+    answer: '碳中和债券呢，有几个硬性要求：首先，募集来的资金要百分之百用于绿色项目；其次，得拿到第三方的绿色认证；另外呀，发行主体的评级需要在 AA 级以上。好处是什么呢？利率普遍比同期限的普通债券低10到30个基点，对咱们优质的光伏企业来说，融资优势还是很明显的。',
     display: '碳中和债券发行条件：\n✓ 资金100%用于绿色项目\n✓ 取得第三方绿色认证\n✓ 主体评级 AA 及以上\n利率比普通债低 10~30BP',
   },
   {
     keys: ['风险', '合规', '管理', '碳管理'],
-    answer: '您好！企业碳资产管理建议分四步走：第一，开展年度碳盘查摸清底数；第二，推进光伏自发自用等低成本减排；第三，将富余配额通过产品盘活；第四，提前了解履约规则规避缺口风险。可提供一站式服务。',
+    answer: '关于碳资产管理呢，我建议您分四步来走。第一步，先做个年度碳盘查，把家底摸清楚；第二步呢，推进光伏自发自用这些低成本的减排方式；第三步，把富余的配额通过金融产品盘活起来；最后第四步，提前了解履约规则，避免出现配额缺口的风险。这些呢，我们都可以提供一站式服务的。',
     display: '企业碳资产管理四步法：\n① 年度碳盘查，摸清底数\n② 光伏自用，低成本减排\n③ 富余配额质押，盘活资金\n④ 提前规划，规避履约缺口',
   },
   {
     keys: ['你好', '您好', '在吗', '帮助', '服务'],
-    answer: '您好！我是智慧碳金融平台的数字人助手，7乘24小时为您提供碳金融、绿色信贷和光伏产业金融服务。请问您有什么需要了解的？',
+    answer: '您好呀！我是智慧碳金融平台的数字人助手，全天候为您服务的。不管是碳金融、绿色信贷，还是光伏产业的金融问题，都可以来问我。请问您今天想了解点什么呢？',
     display: '您好！我是智慧碳金融平台数字人助手 😊\n7×24 小时为您服务！\n可以咨询：绿色信贷、碳配额质押、\nCCER 减排量、碳市场行情等。',
   },
 ];
@@ -45,33 +45,82 @@ const QA_LIST: { keys: string[]; answer: string; display: string }[] = [
 // 反诈关键词
 const ANTIFRAUD_KEYS = ['融资', '贷款', '申请', '质押'];
 
-const FALLBACK_ANSWER = '您好！您的问题暂不在我的服务范围内。我目前专注于碳金融、绿色信贷和光伏产业金融服务，请尝试询问相关问题，或联系客服获得帮助。';
+const FALLBACK_ANSWER = '嗯，这个问题暂时超出我的服务范围了。我目前主要负责碳金融、绿色信贷和光伏产业的金融服务这一块。您可以换个相关的问题试试看，也可以直接联系人工客服哈。';
 const FALLBACK_DISPLAY = '该问题暂不在服务范围内 😅\n\n可以问我：\n• 光伏绿色信贷申请\n• 碳配额质押融资\n• CCER 减排量核算\n• 碳市场行情';
 
-// 语音合成工具（自然成人音色 + 播报结束回调）
-function speak(text: string, onEnd?: () => void): () => void {
-  if (!window.speechSynthesis) return () => {};
-  window.speechSynthesis.cancel();
-
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'zh-CN';
-  utter.rate = 0.98;  // 略慢于默认，更自然
-  utter.pitch = 1.0;
-  utter.volume = 1;
-
+// 选取最佳普通话语音（严格排除粤语 zh-HK、台湾腔 zh-TW）
+function pickVoice(): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
-  const preferred = voices.find(v =>
-    /yunxia|yunxi|xiaoxuan|xiaohan|yunyang|xiaorui|xiaoyan/i.test(v.name) && v.lang.startsWith('zh')
-  ) || voices.find(v =>
-    v.lang.startsWith('zh') && !/xiaoxiao|xiaoyi|xiaomo|xiaoshuang/i.test(v.name)
-  ) || voices.find(v => v.lang.startsWith('zh'));
-  if (preferred) utter.voice = preferred;
+  const cnVoices = voices.filter(v =>
+    v.lang === 'zh-CN' || v.lang === 'zh' || v.lang === 'cmn-Hans-CN'
+  );
+  if (!cnVoices.length) return null;
 
-  utter.onend = () => { onEnd?.(); };
-  utter.onerror = () => { onEnd?.(); };
+  // 优先级 1：含 "Natural" / "Online" / "Enhanced" / "Premium" 的高品质语音
+  const neural = cnVoices.find(v => /natural|online|enhanced|premium/i.test(v.name));
+  if (neural) return neural;
 
-  window.speechSynthesis.speak(utter);
-  return () => window.speechSynthesis?.cancel();
+  // 优先级 2：macOS 系统普通话语音（Tingting 婷婷 / Lili 丽丽）
+  const macOS = cnVoices.find(v => /tingting|lili/i.test(v.name));
+  if (macOS) return macOS;
+
+  // 优先级 3：微软高质量语音（Xiaoxiao、Yunxi、Yunyang 等）
+  const msHigh = cnVoices.find(v =>
+    /xiaoxiao|yunxi|yunyang|xiaohan|xiaoxuan|yunxia|huihui|kangkang|yaoyao/i.test(v.name)
+  );
+  if (msHigh) return msHigh;
+
+  // 优先级 4：Google 中文语音
+  const google = cnVoices.find(v => /google/i.test(v.name));
+  if (google) return google;
+
+  return cnVoices[0];
+}
+
+// 将长文本拆成自然句子片段
+function splitSentences(text: string): string[] {
+  return text
+    .split(/(?<=[。；！？])\s*/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+// 语音合成：分句朗读 + 句间自然停顿
+let speakAborted = false;
+function speak(text: string, onEnd?: () => void): () => void {
+  if (!window.speechSynthesis) { onEnd?.(); return () => {}; }
+  window.speechSynthesis.cancel();
+  speakAborted = false;
+
+  const sentences = splitSentences(text);
+  if (!sentences.length) { onEnd?.(); return () => {}; }
+
+  const voice = pickVoice();
+  let idx = 0;
+
+  function speakNext() {
+    if (speakAborted || idx >= sentences.length) {
+      onEnd?.();
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(sentences[idx]);
+    utter.lang = 'zh-CN';
+    utter.rate = 0.92 + Math.random() * 0.08; // 0.92~1.0 微变化
+    utter.pitch = 0.98 + Math.random() * 0.06; // 0.98~1.04 微变化
+    utter.volume = 1;
+    if (voice) utter.voice = voice;
+
+    utter.onend = () => {
+      idx++;
+      const pause = 180 + Math.random() * 150; // 句间停顿 180~330ms
+      setTimeout(speakNext, pause);
+    };
+    utter.onerror = () => { idx++; speakNext(); };
+    window.speechSynthesis.speak(utter);
+  }
+  speakNext();
+
+  return () => { speakAborted = true; window.speechSynthesis?.cancel(); };
 }
 
 // 匹配问答
@@ -158,6 +207,7 @@ export default defineComponent({
       speak(result.answer, () => { speaking.value = false; });
     }
     function stopPlayback() {
+      speakAborted = true;
       window.speechSynthesis?.cancel();
       speaking.value = false;
     }
