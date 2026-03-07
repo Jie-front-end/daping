@@ -1,0 +1,96 @@
+.vl-center {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  padding-top: 108px;
+
+  // ── 标签栏（下移避开小标题）──────────────────────────────
+  .vlc-tabs {
+    flex-shrink: 0;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(0,180,255,0.15);
+
+    .gx-tab {
+      padding: 12px 60px;
+      font-size: 26px;
+      color: #7fbfff;
+      cursor: pointer;
+      border: 1px solid rgba(0,100,200,0.35);
+      border-radius: 3px;
+      background: rgba(0,30,80,0.4);
+      letter-spacing: 4px;
+      transition: all 0.25s;
+
+      &:hover {
+        color: #3CAAFF;
+        border-color: rgba(60,170,255,0.6);
+        background: rgba(0,60,140,0.4);
+        box-shadow: 0 0 12px rgba(60,170,255,0.3);
+      }
+
+      &.active {
+        color: #fff;
+        background: linear-gradient(135deg, rgba(0,100,220,0.55), rgba(0,40,100,0.4));
+        border-color: #3CAAFF;
+        box-shadow: 0 0 20px rgba(60,170,255,0.6), inset 0 0 12px rgba(60,170,255,0.15);
+        text-shadow: 0 0 10px rgba(100,200,255,0.8);
+      }
+    }
+
+    .gx-map-hint {
+      font-size: 20px;
+      color: rgba(145,204,255,0.45);
+      margin-left: 16px;
+      letter-spacing: 1px;
+    }
+  }
+
+  // ── 地图容器 ─────────────────────────────────────────────
+  .gx-map-chart {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+  }
+
+  // ── 加载/错误遮罩 ─────────────────────────────────────────
+  .gx-overlay {
+    position: absolute;
+    top: 192px;
+    left: 0;
+    right: 0;
+    bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #91ccff;
+    background: rgba(0,10,30,0.7);
+    letter-spacing: 3px;
+    pointer-events: none;
+
+    &.gx-error {
+      color: #ff6b6b;
+    }
+  }
+
+  // ── 底部注释 ─────────────────────────────────────────────
+  .gx-note {
+    flex-shrink: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: rgba(145,204,255,0.3);
+    letter-spacing: 1px;
+  }
+}

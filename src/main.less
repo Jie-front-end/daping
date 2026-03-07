@@ -1,0 +1,282 @@
+@font-face {
+  font-family: neirong; //自定义字体名称
+  src: url('./assets/font/D-DINExp.otf');
+}
+@font-face {
+  font-family: biaoti; //自定义字体名称
+  src: url('./assets/font/ysbt.ttf');
+}
+
+@import './styles/initialization.less';
+
+:root {
+  /* ===== 翠绿主题色（浅色页面） ===== */
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-darker: #065f46;
+  --primary-light: #10b981;
+  --primary-muted: #a7f3d0;
+  --primary-bg: #ecfdf5;
+  --primary-bg-soft: #f0fdf4;
+  --accent: #10b981;
+  --accent-foreground: #ffffff;
+  --background: oklch(0.98 0.005 120);
+  --foreground: oklch(0.25 0.02 120);
+  --card: #ffffff;
+  --border: oklch(0.92 0.01 120);
+  --radius: 0.75rem;
+
+  /* ===== 旧变量保留兼容 ===== */
+  --doudou-white: #ffffff;
+  --doudou-white-soft: #f8f8f8;
+  --doudou-white-mute: #f2f2f2;
+  --doudou-black: #181818;
+  --doudou-black-soft: #222222;
+  --doudou-black-mute: #282828;
+  --doudou-indigo: #2c3e50;
+  --doudou-text-light-1: var(--doudou-indigo);
+  --doudou-text-light-2: rgba(60, 60, 60, 0.66);
+}
+
+@keyframes breathingLamp {
+  0% {
+    opacity: 0.2;
+  }
+
+  25% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* 暗黑大屏底色（与碳数据/碳金融总览一致，左右边距同色） */
+  background-color: #0d2040;
+}
+
+.text-indent{
+  text-indent: 40px;
+  display: inline-block;
+}
+
+// 父元素必须设置相对或者绝对定位
+.position-center{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.doudou-row{
+  display: flex;
+  justify-content: space-between;
+}
+.doudou-row-sa{
+  display: flex;
+  justify-content: space-around;
+}
+.doudou-col-1{
+  width: 8.33333333%;
+  height: 100%;
+}
+.doudou-col-2{
+  width: 16.66666666%;
+  height: 100%;
+}
+.doudou-col-3{
+  width: 24.99999999%;
+  height: 100%;
+}
+.doudou-col-4{
+  width: 33.33333333%;
+  height: 100%;
+}
+.doudou-col-5{
+  width: 41.66666666%;
+  height: 100%;
+}
+.doudou-col-6{
+  width: 50%;
+  height: 100%;
+}
+.doudou-col-7{
+  width: 58.33333333%;
+  height: 100%;
+}
+.doudou-col-8{
+  width: 66.66666666%;
+  height: 100%;
+}
+.doudou-col-9{
+  width: 74.99999999%;
+  height: 100%;
+}
+.doudou-col-10{
+  width: 83.33333333%;
+  height: 100%;
+}
+.doudou-col-11{
+  width: 91.66666666%;
+  height: 100%;
+}
+.doudou-col-12{
+  width: 100%;
+  height: 100%;
+}
+
+.common-subtitle{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 52px;
+  padding: 0 100px;
+  font-size: 26px;
+  background-image: url('@/assets/achievement-aggregation/icon-bj-4.png');
+  background-size: 100% 82%;
+  background-repeat: no-repeat;
+}
+
+.doudou-tab-item{
+  background-image: url('@/assets/artificial-intelligence/weixuanzhong.png');
+  background-size: 90% 100%;
+  background-repeat: no-repeat;
+  background-position-x: 16px;
+  height: 56px;
+  font-size: 28px;
+  color: #0084FF;
+  text-align: center;
+  line-height: 56px;
+  cursor: pointer;
+  &.doudou-tab-item_active{
+    background-image: url('@/assets/artificial-intelligence/xuanzhong.png');
+    color: #ffffff;
+  }
+}
+
+@keyframes hover-animation1 {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hover-animation2 {
+  0% {
+    transform: translateY(-30px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-30px);
+  }
+}
+
+/* 针对WebKit浏览器 */
+/* 滚动条整体样式 */
+::-webkit-scrollbar {
+  width: 10px; /* 滚动条宽度 */
+}
+
+/* 滑块样式 */
+::-webkit-scrollbar-thumb {
+  background-color: #0084ff31; /* 滑块背景颜色 */
+  border-radius: 5px; /* 滑块圆角 */
+}
+
+/* 轨道样式 */
+::-webkit-scrollbar-track {
+  background-color: #0084ff28; /* 轨道背景颜色 */
+}
+
+/* 非WebKit浏览器（如Firefox） */
+/* 滚动条整体样式 */
+scrollbar {
+  width: 10px; /* 滚动条宽度 */
+}
+
+/* 滑块样式 */
+scrollbar-thumb {
+  background-color: rgba(136, 136, 136, 0.396);
+  border-radius: 5px;
+}
+
+/* 轨道样式 */
+scrollbar-track {
+  background-color: #f1f1f180;
+}
+
+/* ===== 移动端全局适配 ===== */
+
+/* 防止任何元素撑出视口宽度 */
+html, body, #app {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* 所有图片不超出容器 */
+img { max-width: 100%; height: auto; }
+
+/* 盒模型统一 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 768px) {
+  /* 禁用长按菜单，提升 App 体验 */
+  * {
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 数字人助手在小屏缩小 */
+  .da-wrap {
+    right: 12px;
+    bottom: 12px;
+    transform: scale(0.65);
+    transform-origin: bottom right;
+  }
+
+  /* 全屏按钮缩小 */
+  .cb-fullscreen-btn,
+  .cfb-fullscreen-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* ===== 浅色主题页面全局重置 ===== */
+.nav-layout {
+  background-color: #f0fdf4;
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(5, 150, 105, 0.35);
+  }
+  ::-webkit-scrollbar-track {
+    background-color: rgba(16, 185, 129, 0.08);
+  }
+}
