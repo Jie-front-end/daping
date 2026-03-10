@@ -184,7 +184,7 @@ export default defineComponent(() => {
               </div>
             </Card>
 
-            <Card title="实时报警列表（滚动播放其中5条）" class="vm-card-alarm">
+            <Card title="实时报警列表" class="vm-card-alarm">
               <div class="vm-alarm-wrap">
                 <div class="vm-alarm-scroll">
                   {[...ALARM_LIST, ...ALARM_LIST].map((a, i) => (
